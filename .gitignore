@@ -10,6 +10,9 @@ __pycache__/
 /.local/
 /artifacts/mockup-sandbox/
 /attached_assets/
+/seo_strategy.md
+/The Blueprint/
+/threat_model.md
 
 # Local dependency and cache directories
 /.pythonlibs/
