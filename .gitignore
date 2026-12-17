@@ -1,0 +1,19 @@
+grafana_data/
+prometheus_data/
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Replit-only agent state and local development assets
+/.agents/
+/.local/
+/artifacts/mockup-sandbox/
+/attached_assets/
+
+# Local dependency and cache directories
+/.pythonlibs/
+/node_modules/
+/.venv/
+/venv/
+/.cache/

@@ -1,0 +1,3874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>SEPTA Live Map — Real-Time Bus, Trolley &amp; Rail Tracker</title>
+  <meta name="description" content="Live SEPTA map showing Regional Rail, bus, and trolley locations across Philadelphia with real-time GPS positions, delays, and schedule information." />
+  <meta name="keywords" content="
+    SEPTA live map, SEPTA real time map, SEPTA live tracker, SEPTA tracker, SEPTA map,
+    SEPTA realtime map, SEPTA real-time map, SEPTA live, SEPTA now, SEPTA today,
+    SEPTA vehicle tracker, SEPTA GPS tracker, SEPTA GPS map, SEPTA GPS live,
+    SEPTA regional rail live, SEPTA regional rail map, SEPTA regional rail tracker,
+    SEPTA regional rail real time, SEPTA regional rail realtime, SEPTA regional rail live map,
+    SEPTA regional rail GPS, SEPTA regional rail status, SEPTA regional rail delays,
+    SEPTA commuter rail live, SEPTA commuter rail map, SEPTA commuter rail tracker,
+    SEPTA train tracker, SEPTA train live, SEPTA train map, SEPTA train locations,
+    SEPTA train real time, SEPTA train realtime, SEPTA train GPS, SEPTA train status,
+    where is my SEPTA train, SEPTA train delay, SEPTA train schedule live,
+    Philadelphia train map live, Philadelphia regional rail map, Philadelphia rail tracker,
+    SEPTA Paoli Thorndale live, SEPTA Paoli Thorndale tracker, SEPTA Paoli Thorndale map,
+    SEPTA Trenton line live, SEPTA Trenton line tracker, SEPTA Trenton line map,
+    SEPTA Wilmington Newark live, SEPTA Wilmington Newark tracker, SEPTA Wilmington line,
+    SEPTA Lansdale Doylestown live, SEPTA Lansdale Doylestown tracker, SEPTA Doylestown line,
+    SEPTA Manayunk Norristown live, SEPTA Norristown line tracker, SEPTA Manayunk line,
+    SEPTA Airport line live, SEPTA Airport line tracker, SEPTA airport train live,
+    SEPTA Media Wawa live, SEPTA Media line tracker, SEPTA Wawa line,
+    SEPTA Fox Chase live, SEPTA Fox Chase tracker, SEPTA Fox Chase line,
+    SEPTA Warminster live, SEPTA Warminster tracker, SEPTA Warminster line,
+    SEPTA West Trenton live, SEPTA West Trenton tracker, SEPTA West Trenton line,
+    SEPTA Chestnut Hill East live, SEPTA Chestnut Hill East tracker,
+    SEPTA Chestnut Hill West live, SEPTA Chestnut Hill West tracker,
+    SEPTA Cynwyd live, SEPTA Cynwyd tracker, SEPTA Cynwyd line,
+    SEPTA bus tracker, SEPTA bus live map, SEPTA bus real time, SEPTA bus realtime,
+    SEPTA bus locations, where is my SEPTA bus, SEPTA bus GPS, SEPTA bus delay,
+    SEPTA bus route map live, Philadelphia bus tracker, live bus map Philadelphia,
+    SEPTA trolley tracker, SEPTA trolley live map, SEPTA trolley real time, SEPTA trolley GPS,
+    where is the SEPTA trolley, Philadelphia trolley tracker, SEPTA trolley locations,
+    SEPTA route 10 live, SEPTA route 11 live, SEPTA route 13 live, SEPTA route 15 live,
+    SEPTA route 34 live, SEPTA route 36 live, SEPTA route 101 live, SEPTA route 102 live,
+    SEPTA all vehicles map, all SEPTA vehicles live, every SEPTA vehicle map,
+    SEPTA transit map real time, SEPTA transit live, SEPTA transit tracker,
+    Philadelphia transit tracker, Philadelphia public transit live, Philadelphia transit map,
+    SEPTA delays live, SEPTA schedule real time, SEPTA status live, SEPTA app,
+    SEPTA tracker app, Philadelphia SEPTA live, SEPTA route tracker, SEPTA station tracker,
+    real time transit map Philadelphia, live transit Philadelphia, Philadelphia commuter rail,
+    SEPTA Jefferson station live, SEPTA Suburban station live, SEPTA 30th Street live,
+    SEPTA Center City live, SEPTA map Philadelphia, Philadelphia rail map live
+  " />
+  <link rel="canonical" href="https://septalive.replit.app/" />
+  <link rel="manifest"        href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/septa_fav32.png" />
+  <link rel="apple-touch-icon" href="/septa_logo.png" />
+  <meta name="theme-color"    content="#0097d6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SEPTA Live" />
+  <meta name="application-name" content="SEPTA Live Map" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="author" content="SEPTA Live Map" />
+
+  <!-- Open Graph (Facebook, LinkedIn, iMessage previews) -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://septalive.replit.app/" />
+  <meta property="og:site_name"   content="SEPTA Live Map" />
+  <meta property="og:title"       content="SEPTA Live Map — Real-Time Bus, Trolley &amp; Rail Tracker" />
+  <meta property="og:description" content="See every SEPTA vehicle moving in real time — Regional Rail trains, buses, and trolleys across Philadelphia. GPS positions and delays updated every 30 seconds for every route." />
+  <meta property="og:image"       content="https://septalive.replit.app/septa_logo.png" />
+  <meta property="og:image:alt"   content="SEPTA Live Map logo" />
+  <meta property="og:locale"      content="en_US" />
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="SEPTA Live Map — Real-Time Bus, Trolley &amp; Rail Tracker" />
+  <meta name="twitter:description" content="Live GPS positions for every SEPTA vehicle across Philadelphia — buses, trolleys, and Regional Rail — updated every 30 seconds." />
+  <meta name="twitter:image"       content="https://septalive.replit.app/septa_logo.png" />
+  <meta name="twitter:image:alt"   content="SEPTA Live Map" />
+
+  <!-- Geographic relevance signals -->
+  <meta name="geo.region"      content="US-PA" />
+  <meta name="geo.placename"   content="Philadelphia, Pennsylvania" />
+  <meta name="geo.position"    content="39.9526;-75.1652" />
+  <meta name="ICBM"            content="39.9526, -75.1652" />
+
+  <!-- Structured data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SEPTA Live Map",
+    "alternateName": ["SEPTA Tracker", "SEPTA Real Time Map", "Philadelphia Transit Live Map"],
+    "url": "https://septalive.replit.app/",
+    "description": "Real-time live map of every SEPTA vehicle across the Philadelphia region. Tracks Regional Rail trains on all 13 lines, buses on every route, and trolleys (routes 10, 11, 13, 15, 34, 36, 101, 102) with GPS positions, delay status, and next stop information updated every 30 seconds.",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Real-time GPS positions for all SEPTA Regional Rail trains",
+      "Live SEPTA bus locations for every route",
+      "Live SEPTA trolley locations for routes 10, 11, 13, 15, 34, 36, 101, 102",
+      "Train and vehicle delay status",
+      "Next stop information",
+      "Updates every 30 seconds",
+      "Filter between Rail Only and All Transit modes"
+    ],
+    "areaServed": {
+      "@type": "City",
+      "name": "Philadelphia",
+      "sameAs": "https://www.wikidata.org/wiki/Q1345"
+    },
+    "about": [
+      { "@type": "Thing", "name": "SEPTA Regional Rail", "sameAs": "https://www.wikidata.org/wiki/Q1068941" },
+      { "@type": "Thing", "name": "SEPTA Bus", "sameAs": "https://www.wikidata.org/wiki/Q1227726" },
+      { "@type": "Thing", "name": "SEPTA Trolley" }
+    ]
+  }
+  </script>
+
+  <!-- FAQ structured data for rich search results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is there a SEPTA live map?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. SEPTA Live Map at septalive.replit.app shows every SEPTA Regional Rail train, bus, and trolley moving across Philadelphia in real time, updated every 30 seconds using GPS data from SEPTA's own API." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I track my SEPTA train in real time?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Open SEPTA Live Map to see every Regional Rail train on a live GPS map. Click any train icon to see its current status, delay, next stop, and full schedule strip." }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is my SEPTA bus right now?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Switch to All Transit mode on SEPTA Live Map to see live GPS positions for every SEPTA bus across Philadelphia, updated every 30 seconds." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SEPTA running on time today?",
+        "acceptedAnswer": { "@type": "Answer", "text": "SEPTA Live Map shows real-time delay status for every train and vehicle. Green markers mean on time, yellow means 1–5 minutes late, and red means more than 5 minutes late." }
+      },
+      {
+        "@type": "Question",
+        "name": "What SEPTA rail lines can I track?",
+        "acceptedAnswer": { "@type": "Answer", "text": "All 13 SEPTA Regional Rail lines: Paoli/Thorndale, Trenton, Wilmington/Newark, Lansdale/Doylestown, Manayunk/Norristown, Airport, Media/Wawa, Fox Chase, Warminster, West Trenton, Chestnut Hill East, Chestnut Hill West, and Cynwyd." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does SEPTA have a real-time train tracker?",
+        "acceptedAnswer": { "@type": "Answer", "text": "SEPTA Live Map is an unofficial real-time tracker that uses SEPTA's public API to show live train, bus, and trolley positions across Philadelphia updated every 30 seconds." }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    #net-notice {
+      display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 99999;
+      padding: 10px 16px; text-align: center;
+      font-size: 13px; font-weight: 700; letter-spacing: .03em;
+    }
+    #net-notice.show { display: block; }
+    #net-notice.offline { background: #7f1d1d; color: #fca5a5; }
+    #net-notice.online  { background: #14532d; color: #86efac; }
+
+    body {
+      background: #0c0f1a;
+      color: #e8e8e8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      height: 64px;
+      background: #080a12;
+      border-bottom: 1px solid #1a1f38;
+      flex-shrink: 0;
+      z-index: 1000;
+      position: relative;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    header::-webkit-scrollbar { display: none; }
+
+    /* ── Logo — official SEPTA S mark SVG + wordmark + service label ── */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .logo-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .logo-img {
+      height: 50px;
+      width: auto;
+      flex-shrink: 0;
+      display: block;
+    }
+    .logo-wordmark {
+      font-size: 8px;
+      font-weight: 800;
+      color: #7a9cc0;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+    /* Service subtitle: Regional Rail / Live Map */
+    .logo-sub {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+      border-left: 1px solid #1e2542;
+      padding-left: 12px;
+    }
+    .logo-service {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .logo-live {
+      font-size: 10px;
+      font-weight: 600;
+      color: #0097d6;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .header-divider {
+      width: 1px; height: 22px;
+      background: #1a1f38;
+      flex-shrink: 0;
+    }
+
+    .live-badge {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      color: #22c55e; text-transform: uppercase;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #22c55e;
+      animation: blink 1.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+    /* ── Late-train pulsing red glow ── */
+    @keyframes lateGlow {
+      0%, 100% { filter: drop-shadow(0 0 3px #f8717199); }
+      50%       { filter: drop-shadow(0 0 11px #f87171ee) drop-shadow(0 0 4px #f87171); }
+    }
+    .marker-late { animation: lateGlow 0.9s ease-in-out infinite; }
+
+    /* Legend red swatch also flashes */
+    @keyframes swatchPulse {
+      0%, 100% { box-shadow: 0 0 0 0 #f8717166; }
+      50%       { box-shadow: 0 0 0 4px #f8717100; }
+    }
+    .delay-swatch-late { animation: swatchPulse 0.9s ease-in-out infinite; }
+
+    .train-count { font-size: 11px; color: #aaa; font-weight: 500; }
+    .train-count strong { color: #e8e8e8; font-weight: 700; }
+
+    /* ── Rail / All toggle ── */
+    .filter-toggle {
+      display: flex;
+      align-items: center;
+      background: #111421;
+      border: 1px solid #1e2542;
+      border-radius: 20px;
+      padding: 2px;
+      gap: 0;
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+    .filter-btn {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      background: transparent;
+      color: #7c8cbc;
+      white-space: nowrap;
+    }
+    .filter-btn.active {
+      background: #0097d6;
+      color: #fff;
+    }
+    .filter-btn.active.all-mode {
+      background: #888;
+    }
+
+    /* ── Shared header-button style ── */
+    .hdr-btn {
+      display: flex; align-items: center; gap: 5px;
+      padding: 4px 11px;
+      border-radius: 16px;
+      border: 1px solid #1e2542;
+      background: #111421;
+      cursor: pointer;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: #7c8cbc;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+      flex-shrink: 0; white-space: nowrap;
+    }
+    /* Stations — green when active */
+    .hdr-btn.stations-btn.active { background: #0d1f14; border-color: #22c55e; color: #22c55e; }
+    /* Legend — SEPTA blue when active (panel shown) */
+    .hdr-btn.legend-btn.active  { background: #031828; border-color: #0097d6; color: #0097d6; }
+    /* Locate — SEPTA blue pulsing when tracking; amber when searching; red on perm-denied */
+    .hdr-btn.locate-btn.active   { background: #031828; border-color: #0097d6; color: #0097d6; }
+    .hdr-btn.locate-btn.searching{ background: #1e1a08; border-color: #f5a623; color: #f5a623; }
+    .hdr-btn.locate-btn.error    { background: #1e0c0c; border-color: #f87171; color: #f87171; }
+
+    .hdr-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      border: 2px solid currentColor; flex-shrink: 0;
+    }
+    .hdr-btn.locate-btn.active .hdr-dot {
+      background: #0097d6; border-color: #0097d6;
+      animation: locatePulse 1.6s ease-in-out infinite;
+    }
+    @keyframes locatePulse {
+      0%, 100% { box-shadow: 0 0 0 0px #0097d660; }
+      50%       { box-shadow: 0 0 0 5px #0097d608; }
+    }
+
+    /* keep old .station-toggle alias working */
+    .station-toggle { display: none; }
+
+    .header-right {
+      margin-left: auto;
+      font-size: 11px;
+      color: #3a3a3a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .last-update { color: #747c94; font-size: 10px; }
+
+    /* ── Legend drawer ── */
+    #legend-panel {
+      position: fixed;
+      top: 64px;
+      right: 10px;
+      z-index: 1050;
+      background: #0d1022ee;
+      border: 1px solid #1a1f38;
+      border-radius: 8px;
+      font-size: 11px;
+      min-width: 170px;
+      max-height: calc(100dvh - 80px);
+      overflow-y: auto;
+    }
+    .legend-body {
+      padding: 10px 13px;
+      line-height: 2;
+    }
+
+    /* On mobile: full-height drawer sliding in from the right */
+    @media (max-width: 767px) {
+      #legend-panel {
+        top: 64px;
+        right: 0;
+        bottom: 0;
+        max-height: none;
+        border-radius: 0;
+        border-right: none;
+        overflow-y: auto;
+        transform: translateX(100%);
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -4px 0 24px #000a;
+      }
+      #legend-panel.open {
+        transform: translateX(0);
+      }
+    }
+
+    /* ── Lines pull-tab (mobile only) ── */
+    #legend-fab {
+      position: fixed;
+      right: 0;
+      bottom: 120px;
+      top: auto;
+      z-index: 1060;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #0d1022f0;
+      border: 1px solid #0097d660;
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      padding: 14px 7px;
+      cursor: pointer;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0097d6;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s, border-color 0.15s;
+      box-shadow: -2px 0 12px #0006;
+    }
+    #legend-fab:active { background: #111830f0; }
+    #legend-fab-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 4px;
+    }
+    #legend-fab-dots span {
+      display: block;
+      width: 8px;
+      height: 3px;
+      border-radius: 2px;
+    }
+    /* Chevron arrow on the tab */
+    #legend-fab::after {
+      content: '›';
+      font-size: 16px;
+      line-height: 1;
+      margin-top: 4px;
+      writing-mode: horizontal-tb;
+      color: #0097d6aa;
+    }
+    @media (max-width: 767px) {
+      #legend-fab { display: flex; }
+    }
+    /* Mobile-only legend close bar */
+    #legend-close-bar {
+      display: none;
+    }
+    @media (max-width: 767px) {
+      #legend-close-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 11px 14px 10px;
+        border-bottom: 1px solid #1a1e38;
+        flex-shrink: 0;
+      }
+      #legend-close-label {
+        font-size: 11px; font-weight: 800;
+        text-transform: uppercase; letter-spacing: .1em;
+        color: #6e74a4;
+      }
+      #legend-close-btn {
+        background: #151828; border: 1px solid #252a42;
+        color: #6670a0; border-radius: 50%;
+        width: 28px; height: 28px;
+        font-size: 13px; line-height: 1;
+        cursor: pointer; display: flex; align-items: center; justify-content: center;
+        transition: background .12s, color .12s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #legend-close-btn:active { background: #1e2448; color: #fff; }
+    }
+
+    .legend-title {
+      font-size: 9px;
+      font-weight: 700;
+      color: #7078a8;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .legend-row {
+      display: flex; align-items: center; gap: 8px;
+      cursor: pointer; border-radius: 4px;
+      padding: 0 2px;
+      transition: background 0.12s;
+    }
+    .legend-row:hover { background: #141829; }
+    .legend-line { width: 20px; height: 3px; border-radius: 2px; flex-shrink: 0; }
+    .legend-name { color: #ccc; white-space: nowrap; font-size: 11px; }
+    .legend-sep { border-top: 1px solid #1a1f38; margin: 5px 0; }
+    .delay-swatch {
+      width: 11px; height: 11px; border-radius: 50%;
+      flex-shrink: 0; border: 1.5px solid #333;
+    }
+    .legend-vehicle-badge {
+      min-width: 22px; height: 14px; border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; font-weight: 800; color: #fff;
+      flex-shrink: 0; padding: 0 3px;
+      border: 1px solid rgba(0,0,0,0.35);
+    }
+
+
+    main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    #map { flex: 1; min-height: 0; }
+
+    /* ── Disclaimer footer ── */
+    .disclaimer {
+      flex-shrink: 0;
+      background: #080a12;
+      border-top: 1px solid #1a1f38;
+      padding: 5px 16px;
+      font-size: 9.5px;
+      color: #7078a8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 8px;
+      line-height: 1.8;
+    }
+    .disclaimer-seg { white-space: nowrap; }
+    .disclaimer-dot {
+      color: #2a2f50; font-size: 11px; flex-shrink: 0; line-height: 1;
+    }
+    .disclaimer a { color: #5c6898; text-decoration: none; }
+    .disclaimer a:hover { color: #0097d6; }
+
+    /* ── Dark popup ── */
+    /* ── Basemap attribution and loading errors ── */
+    .leaflet-control-attribution {
+      font-size: 10px !important;
+      opacity: 1;
+      color: #aaa !important;
+      padding: 1px 4px !important;
+      background: #0d1028 !important;
+      box-shadow: none !important;
+      line-height: 1.2;
+    }
+    .leaflet-control-attribution a { color: #a9c8ff; }
+    .map-tile-notice {
+      max-width: 240px;
+      padding: 8px 10px;
+      background: #0d1028;
+      border: 1px solid #a65b32;
+      border-radius: 4px;
+      color: #ffe0c7;
+      font-size: 12px;
+    }
+
+    /* Rail alerts open outside the map so route lines remain unobstructed. */
+    .hdr-btn.rail-alerts-header-btn {
+      min-height: 44px;
+      flex-shrink: 0;
+      color: #83d5f2;
+      border-color: #27506a;
+      background: #0d1824;
+    }
+    .rail-alerts-header-btn .rail-alerts-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 10px;
+      background: #16344a;
+      color: #a5e8ff;
+      font-size: 10px;
+      line-height: 1;
+    }
+    .rail-alerts-header-btn[data-alert-state="stale"] .rail-alerts-count,
+    .rail-alerts-header-btn[data-alert-state="error"] .rail-alerts-count {
+      background: #49331a;
+      color: #ffd48a;
+    }
+    .rail-alerts-header-btn:focus-visible,
+    .rail-alerts-dialog button:focus-visible,
+    .rail-alerts-list:focus-visible {
+      outline: 3px solid #49b8ec;
+      outline-offset: 2px;
+    }
+    .rail-alerts-dialog {
+      display: flex;
+      flex-direction: column;
+      width: min(620px, calc(100vw - 32px));
+      max-width: none;
+      max-height: min(82dvh, 760px);
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #293653;
+      border-radius: 16px;
+      background: #0b1120;
+      color: #e8e8e8;
+      box-shadow: 0 20px 80px #000b;
+    }
+    .rail-alerts-dialog:not([open]) { display: none; }
+    .rail-alerts-dialog::backdrop {
+      background: rgb(3 7 15 / 76%);
+      backdrop-filter: blur(3px);
+    }
+    .rail-alerts-dialog-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid #202c43;
+      flex: 0 0 auto;
+    }
+    .rail-alerts-heading-copy { flex: 1; min-width: 0; }
+    .rail-alerts-eyebrow {
+      margin-bottom: 7px;
+      color: #5baed0;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .rail-alerts-title {
+      margin: 0;
+      color: #f5f8ff;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+    .rail-alerts-intro {
+      margin-top: 7px;
+      color: #a5b1c5;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .rail-alerts-close {
+      display: grid;
+      place-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      margin: -2px -4px 0 0;
+      border: 1px solid #34425b;
+      border-radius: 12px;
+      background: #131d2f;
+      color: #d8e3f2;
+      cursor: pointer;
+    }
+    .rail-alerts-feed-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 8px 24px;
+      border-bottom: 1px solid #202c43;
+      color: #a8b7cc;
+      font-size: 12px;
+      line-height: 1.45;
+      flex: 0 0 auto;
+    }
+    .rail-alerts-feed-status[data-state="error"] { color: #ffac9f; }
+    .rail-alerts-feed-status[data-state="stale"] { color: #ffd48a; }
+    .rail-alerts-live-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: #39d98a;
+      box-shadow: 0 0 0 4px #39d98a20;
+    }
+    .rail-alerts-feed-status[data-state="error"] .rail-alerts-live-dot { background: #f87171; box-shadow: 0 0 0 4px #f8717120; }
+    .rail-alerts-feed-status[data-state="stale"] .rail-alerts-live-dot { background: #f4bf67; box-shadow: 0 0 0 4px #f4bf6720; }
+    .rail-alerts-list {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 6px 20px max(18px, env(safe-area-inset-bottom));
+      scrollbar-width: thin;
+      scrollbar-color: #3e526e transparent;
+    }
+    .rail-alerts-item {
+      padding: 16px 4px;
+      border-bottom: 1px solid #253148;
+      overflow-wrap: anywhere;
+    }
+    .rail-alerts-item:last-child { border-bottom: 0; }
+    .rail-alerts-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .rail-alerts-effect {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 9px;
+      border: 1px solid #344c64;
+      border-radius: 99px;
+      background: #112235;
+      color: #8ed8f5;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .rail-alerts-time { flex: 0 0 auto; color: #8493aa; font-size: 10px; }
+    .rail-alerts-item-title {
+      margin: 0;
+      color: #f0f4fb;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .rail-alerts-routes {
+      margin-top: 7px;
+      color: #78c9ec;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .rail-alerts-description {
+      margin-top: 8px;
+      color: #c2cbda;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .rail-alerts-empty {
+      padding: 28px 8px;
+      color: #c2cbda;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    @media (max-width: 600px) {
+      .rail-alerts-dialog {
+        position: fixed;
+        inset: auto 0 0;
+        width: 100%;
+        max-height: min(90dvh, calc(100dvh - 18px));
+        margin: 0;
+        border-right: 0;
+        border-bottom: 0;
+        border-left: 0;
+        border-radius: 18px 18px 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .rail-alerts-dialog-header { padding: 18px 16px 14px; }
+      .rail-alerts-title { font-size: 20px; }
+      .rail-alerts-intro { font-size: 12px; }
+      .rail-alerts-feed-status { padding-inline: 16px; }
+      .rail-alerts-list { padding-inline: 14px; }
+    }
+    @media (max-width: 380px) {
+      .rail-alerts-dialog-header { gap: 10px; }
+      .rail-alerts-item-top { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .rail-alerts-time { font-size: 11px; }
+    }
+    @media (max-width: 360px) {
+      header { gap: 8px; padding-inline: 10px; }
+      .logo { gap: 8px; }
+      .logo-img { height: 46px; }
+      .logo-sub { padding-left: 8px; }
+      .logo-service { font-size: 11px; }
+      .logo-live { font-size: 9px; }
+      .hdr-btn.rail-alerts-header-btn { gap: 4px; padding-inline: 7px; }
+    }
+    @media (max-height: 430px) {
+      .rail-alerts-dialog { max-height: calc(100dvh - 12px); border-radius: 14px; }
+      .rail-alerts-dialog-header { padding-block: 12px 10px; }
+      .rail-alerts-eyebrow { margin-bottom: 4px; }
+      .rail-alerts-intro { margin-top: 4px; }
+      .rail-alerts-feed-status { min-height: 34px; }
+      .rail-alerts-item { padding-block: 11px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .rail-alerts-dialog[open] { animation: rail-alerts-enter .18s ease-out; }
+      @keyframes rail-alerts-enter {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+    }
+
+    .leaflet-popup-content-wrapper {
+      background: #0d1028;
+      color: #e8e8e8;
+      border: 1px solid #1e2245;
+      border-radius: 9px;
+      box-shadow: 0 6px 28px #000e;
+    }
+    .leaflet-popup-tip { background: #0d1028; }
+    .leaflet-popup-content {
+      margin: 13px 16px;
+      font-size: 12px;
+      line-height: 1.8;
+      min-width: 210px;
+    }
+
+    .popup-header {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 9px; padding-bottom: 9px;
+      border-bottom: 1px solid #1e2245;
+    }
+    .popup-trainno { font-size: 16px; font-weight: 800; color: #fff; letter-spacing: 0.01em; }
+    .popup-line-badge {
+      font-size: 10px; font-weight: 700; padding: 2px 8px;
+      border-radius: 10px; color: #fff; letter-spacing: 0.05em;
+      text-transform: uppercase; flex-shrink: 0;
+    }
+    .popup-service {
+      font-size: 9px; color: #7078a8; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-left: auto;
+    }
+
+    .popup-route { font-size: 12px; font-weight: 600; color: #aaa; margin-bottom: 7px; }
+    .popup-arrow { color: #0097d6; margin: 0 5px; }
+
+    .popup-row { display: flex; justify-content: space-between; gap: 16px; }
+    .popup-label { color: #7078a8; }
+    .popup-val { font-weight: 600; color: #ddd; text-align: right; }
+
+    .delay-late  { color: #f87171 !important; }
+    .delay-warn  { color: #fbbf24 !important; }
+    .delay-ok    { color: #4ade80 !important; }
+
+    .popup-sep { border-top: 1px solid #1e2245; margin: 7px 0; }
+
+
+    /* non-rail popup */
+    .popup-other { color: #888; font-style: italic; }
+
+    /* ── Schedule strip (inside rail popup when a train is selected) ── */
+    .sched-strip {
+      margin-top: 8px;
+      border-top: 1px solid #1e2245;
+    }
+    .sched-stops-scroll {
+      max-height: 140px; overflow-y: auto;
+      padding-top: 4px;
+      scrollbar-width: thin; scrollbar-color: #1e2245 transparent;
+    }
+    .sched-stop {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 2px 0; font-size: 11px; gap: 8px; line-height: 1.6;
+    }
+    .sched-stop.past     { color: #5c6286; }
+    .sched-stop.current  { color: #fff; font-weight: 700; }
+    .sched-stop.current .sched-name::before { content: '▶ '; color: #0097d6; }
+    .sched-stop.upcoming { color: #8890aa; }
+    .sched-time { font-size: 10px; white-space: nowrap; flex-shrink: 0; }
+    .sched-stop.past     .sched-time { color: #5c6286; }
+    .sched-stop.current  .sched-time { color: #0097d6; font-weight: 700; }
+    .sched-stop.upcoming .sched-time { color: #8694bc; }
+    .sched-hint {
+      font-size: 9px; color: #7c84a4; text-align: center;
+      margin-top: 4px; letter-spacing: .04em;
+    }
+
+    /* ── ETA banner (next stop, inside train popup schedule strip) ── */
+    .sched-eta {
+      background: #0a0e20;
+      border: 1px solid #0097d640;
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sched-eta-label {
+      font-size: 9px; color: #7c8cbc;
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+    .sched-eta-stop { font-size: 12px; font-weight: 700; color: #fff; }
+    .sched-eta-time { font-size: 11px; color: #0097d6; }
+    .sched-eta-time strong { color: #4ade80; }
+
+    /* ── SVG Track banner ── */
+    @keyframes ptb-ties {
+      from { transform: translateX(0);     }
+      to   { transform: translateX(-20px); }
+    }
+    @keyframes ptb-rail-pulse {
+      0%, 100% { opacity: 0.28; }
+      50%       { opacity: 0.72; }
+    }
+    @keyframes ptb-num-pulse {
+      0%, 100% { opacity: 0.75; }
+      50%       { opacity: 1;    }
+    }
+    .popup-track-banner {
+      position: relative;
+      height: 38px;
+      margin-bottom: 7px;
+      border-radius: 4px;
+    }
+    .ptb-svg { display: block; width: 100%; height: 38px; }
+    .ptb-ties-g { animation: ptb-ties 1.4s linear infinite; }
+    .ptb-rail-glow { animation: ptb-rail-pulse 2.4s ease-in-out infinite; }
+    /* SVG badge — stroke follows polygon exactly, no CSS clip-path tricks */
+    .ptb-badge-svg {
+      position: absolute;
+      top: 4px; left: 8px;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .ptb-num-svg { animation: ptb-num-pulse 2.4s ease-in-out infinite; }
+
+    /* ── Offline/online notice ── */
+    #net-notice {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      z-index: 20000;
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      white-space: nowrap;
+    }
+    #net-notice.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    #net-notice.offline {
+      background: #2a0808;
+      color: #f87171;
+      border: 1px solid #7f1d1d;
+    }
+    #net-notice.online {
+      background: #052010;
+      color: #4ade80;
+      border: 1px solid #14532d;
+    }
+
+    /* ── Station arrival board ── */
+    .arr-divider { border-top: 1px solid #1a1e38; margin: 7px 0 6px; }
+    .arr-loading { font-size: 11px; color: #7078a8; font-style: italic; padding: 2px 0; }
+    .arr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .arr-scroll-outer {
+      position: relative;
+    }
+    .arr-scroll-outer::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 44px;
+      background: linear-gradient(transparent, #0d1028 90%);
+      pointer-events: none;
+      border-radius: 0 0 8px 8px;
+      opacity: 1;
+      transition: opacity 0.25s;
+    }
+    .arr-scroll-outer.fade-gone::after { opacity: 0; }
+
+    /* Animated scroll hint — two cascading chevrons */
+    .arr-more-hint {
+      position: absolute;
+      bottom: 6px; left: 0; right: 0;
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 2px; pointer-events: none;
+      opacity: 1; transition: opacity 0.25s;
+    }
+    .arr-scroll-outer.fade-gone .arr-more-hint { opacity: 0; }
+    .arr-hint-chev {
+      width: 7px; height: 7px;
+      border-right: 1.5px solid #6e74a4;
+      border-bottom: 1.5px solid #6e74a4;
+      transform: rotate(45deg);
+      animation: arrChevPulse 1.3s ease-in-out infinite;
+    }
+    .arr-hint-chev:nth-child(2) {
+      animation-delay: 0.2s;
+      border-color: #6c729e;
+    }
+    @keyframes arrChevPulse {
+      0%, 100% { opacity: 0.2; transform: rotate(45deg) translate(0, 0); }
+      50%       { opacity: 1;   transform: rotate(45deg) translate(2px, 2px); }
+    }
+
+    .arr-scroll-wrap {
+      overflow-y: auto;
+      max-height: min(40vh, 220px);
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #252a48 transparent;
+    }
+    .arr-scroll-wrap::-webkit-scrollbar { width: 4px; }
+    .arr-scroll-wrap::-webkit-scrollbar-track { background: transparent; }
+    .arr-scroll-wrap::-webkit-scrollbar-thumb { background: #252a48; border-radius: 2px; }
+    @media (max-width: 767px) {
+      .arr-scroll-wrap { max-height: min(36vh, 195px); }
+    }
+
+    .arr-track-card {
+      background: #0b0e1d;
+      border: 1px solid #1e2245;
+      border-radius: 7px;
+      padding: 7px 9px 6px;
+      min-width: 0; overflow: hidden;
+    }
+    .arr-track-card-full { grid-column: 1 / -1; }
+    .arr-track-label {
+      font-size: 8px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .12em;
+      color: #6c729e; margin-bottom: 1px;
+    }
+    .arr-track-num {
+      font-size: 13px; font-weight: 900; color: #7880b8;
+      margin-left: 2px;
+    }
+    .arr-card-dest {
+      font-size: 11px; font-weight: 700; color: #e8eaf6;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      border-left: 2px solid #4e9af1;
+      padding-left: 5px;
+      margin: 5px 0 1px;
+    }
+    .arr-card-dir { margin: 2px 0 3px; }
+    .arr-card-line {
+      font-size: 9px; color: #7078a8;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      padding-left: 7px; margin-bottom: 5px;
+    }
+    .arr-card-eta { font-size: 13px; font-weight: 800; color: #c8d0ff; }
+    .arr-eta-due  { color: #4ade80; }
+    .arr-card-ts  { font-size: 10px; color: #7c8cbc; margin-top: 1px; }
+    .arr-card-status { font-size: 9px; color: #fbbf24; margin-top: 1px; }
+
+    /* ── Expandable track card ── */
+    .arr-track-card { cursor: pointer; position: relative; transition: border-color 0.2s; }
+    .arr-track-card:active { background: #0e1223; }
+    .arr-track-card.arr-tc-expanded {
+      grid-column: 1 / -1;
+      border-color: #0097d660;
+      background: #0c1220;
+    }
+    /* CSS-drawn chevron — clearly visible at any screen density */
+    .arr-expand-btn {
+      float: right;
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-right: 2.5px solid #5a6490;
+      border-bottom: 2.5px solid #5a6490;
+      transform: rotate(45deg);
+      transform-origin: 58% 58%;
+      margin-top: 2px; margin-left: 5px;
+      transition: transform 0.3s, border-color 0.2s;
+    }
+    .arr-track-card.arr-tc-expanded .arr-expand-btn {
+      transform: rotate(-135deg); border-color: #0097d6;
+    }
+    /* Panel: only handles height clipping */
+    .arr-expand-panel {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .arr-track-card.arr-tc-expanded .arr-expand-panel { max-height: 240px; }
+    /* Inner wrapper: scale + opacity from bottom-right for left-col cards */
+    .arr-expand-inner {
+      transform: scale(0.92);
+      transform-origin: bottom right;
+      opacity: 0;
+      transition: transform 0.32s cubic-bezier(0.4,0,0.2,1), opacity 0.22s;
+    }
+    .arr-track-card.arr-tc-expanded .arr-expand-inner { transform: scale(1); opacity: 1; }
+    /* Right-column cards: clip-path reveal from right so no apparent left-jump */
+    .arr-track-card.arr-tc-right.arr-tc-expanded {
+      animation: arr-reveal-from-right 0.34s cubic-bezier(0.4,0,0.2,1) both;
+    }
+    @keyframes arr-reveal-from-right {
+      from { clip-path: inset(0 0 0 calc(50% + 4px) round 7px); }
+      to   { clip-path: inset(0 0 0 0 round 7px); }
+    }
+    /* Right-column close: conceal left-to-right before grid-column snaps back */
+    .arr-track-card.arr-tc-right.arr-tc-collapsing {
+      grid-column: 1 / -1;
+      animation: arr-conceal-to-right 0.28s cubic-bezier(0.4,0,0.2,1) both;
+    }
+    @keyframes arr-conceal-to-right {
+      from { clip-path: inset(0 0 0 0 round 7px); }
+      to   { clip-path: inset(0 0 0 calc(50% + 4px) round 7px); }
+    }
+    /* Right-col inner grows from bottom-left (mirrored) */
+    .arr-track-card.arr-tc-right .arr-expand-inner { transform-origin: bottom left; }
+    /* Suppress all animation/transition when silently re-expanding on poll refresh */
+    .arr-track-card.arr-tc-instant,
+    .arr-track-card.arr-tc-instant .arr-expand-panel,
+    .arr-track-card.arr-tc-instant .arr-expand-inner { animation: none !important; transition: none !important; }
+    .arr-expand-title {
+      font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+      color: #0097d6; margin: 8px 0 5px;
+      border-top: 1px solid #1a1f38; padding-top: 7px;
+    }
+    .arr-expand-scroll-outer { position: relative; }
+    .arr-expand-scroll-outer::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 20px;
+      background: linear-gradient(transparent, #0c1220 90%);
+      pointer-events: none; border-radius: 0 0 5px 5px;
+      opacity: 1; transition: opacity 0.25s; z-index: 1;
+    }
+    .arr-expand-scroll-outer.fade-gone::after { opacity: 0; }
+    .arr-expand-scroll-outer .arr-more-hint { bottom: 3px; }
+    .arr-expand-scroll-wrap {
+      overflow-y: auto; max-height: 150px;
+      scrollbar-width: none;
+    }
+    .arr-expand-scroll-wrap::-webkit-scrollbar { display: none; }
+    .arr-expand-scroll-cnt {}
+
+
+    /* ── Direction pill ── */
+    .dir-pill {
+      display: inline-flex; align-items: center; gap: 2px;
+      font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+      padding: 1px 5px 1px 4px; border-radius: 10px;
+      background: #111827; border: 1px solid #2a3050; color: #94a3b8;
+      vertical-align: middle; line-height: 1.4;
+    }
+    .dir-pill.dir-in  { color: #fbbf24; border-color: #fbbf2440; }
+    .dir-pill.dir-out { color: #38bdf8; border-color: #38bdf840; }
+
+    /* ── Full station schedule modal ── */
+    .sched-full-btn {
+      background: none; border: 1px solid #252a48; border-radius: 8px;
+      color: #7c8cbc; font-size: 9px; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; padding: 2px 7px; cursor: pointer;
+      vertical-align: middle; font-family: inherit; line-height: 1.4;
+      transition: background .15s, color .15s;
+    }
+    .sched-full-btn:hover, .sched-full-btn:focus { background: #141828; color: #8890c0; outline: none; }
+
+    .sched-modal-overlay {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(4,6,16,.88); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end;
+      animation: smFade .18s ease-out;
+    }
+    @media (min-width: 520px) {
+      .sched-modal-overlay { align-items: center; padding: 16px; }
+    }
+    @keyframes smFade { from { opacity:0; } to { opacity:1; } }
+    @keyframes smUp   { from { transform:translateY(40px); opacity:0; } to { transform:none; opacity:1; } }
+
+    .sched-modal {
+      background: #0b0e20; border: 1px solid #1e2245;
+      border-radius: 16px 16px 0 0; width: 100%; max-height: 91vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 -10px 50px rgba(0,0,0,.8);
+      animation: smUp .22s cubic-bezier(.22,.9,.36,1);
+    }
+    @media (min-width: 520px) {
+      .sched-modal { border-radius: 14px; max-width: 780px; margin: 0 auto; animation: smFade .18s ease-out; }
+    }
+    .sched-modal-hdr {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 18px 12px; border-bottom: 1px solid #181c35; flex-shrink: 0;
+    }
+    .sched-modal-title { flex: 1; min-width: 0; }
+    .sched-modal-name  { font-size: 14px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sched-modal-sub   { font-size: 8px; color: #7078a8; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin-top: 1px; }
+    .sched-modal-upd   { font-size: 8px; color: #7078a8; flex-shrink: 0; }
+    .sched-modal-x {
+      width: 26px; height: 26px; border-radius: 50%; border: 1px solid #252a48;
+      background: none; color: #7c8cbc; font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-family: inherit; transition: background .15s, color .15s;
+    }
+    .sched-modal-x:hover { background: #141828; color: #c0c8ff; }
+
+    .sched-modal-body {
+      flex: 1; min-height: 0; display: flex; flex-direction: row;
+      overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: thin; scrollbar-color: #1a1f38 transparent;
+    }
+    .sched-modal-body::-webkit-scrollbar { height: 4px; }
+    .sched-modal-body::-webkit-scrollbar-thumb { background: #1a1f38; border-radius: 2px; }
+
+    .sched-col {
+      min-width: 148px; width: 148px; display: flex; flex-direction: column;
+      border-right: 1px solid #121728; flex-shrink: 0;
+    }
+    .sched-col:last-child { border-right: none; }
+    .sched-col-hd {
+      padding: 8px 10px 6px; border-bottom: 1px solid #121728;
+      background: #090c1c; flex-shrink: 0;
+    }
+    .sched-col-track { font-size: 8px; font-weight: 700; color: #7078a8; text-transform: uppercase; letter-spacing: .1em; }
+    .sched-col-track span { font-size: 15px; font-weight: 800; color: #5a68b8; vertical-align: -1px; }
+    .sched-col-count { font-size: 8px; color: #5e668c; margin-top: 1px; }
+
+    .sched-col-outer { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+    .sched-col-outer::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 36px;
+      background: linear-gradient(transparent, #0b0e20 92%);
+      pointer-events: none; z-index: 2; opacity: 1; transition: opacity .2s;
+    }
+    .sched-col-outer.fg::after { opacity: 0; }
+
+    .sched-col-rows { height: 100%; overflow-y: auto; scrollbar-width: none; }
+    .sched-col-rows::-webkit-scrollbar { display: none; }
+    .sched-col-cnt { /* inner wrapper — CSS translateY animation target */ }
+
+    .sched-row { padding: 8px 10px 7px; border-bottom: 1px solid #0e1225; }
+    .sched-row.past { opacity: .55; }
+    .sched-row.live-link { cursor: pointer; }
+    .sched-row.live-link:hover { background: rgba(0,151,214,.07); }
+    .sched-row.arriving { background: rgba(0,151,214,.05); }
+    .sched-row-dest {
+      font-size: 11px; font-weight: 700; color: #bec5e0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px;
+    }
+    .sched-row.past .sched-row-dest { text-decoration: line-through; color: #5c6286; }
+    .sched-row-badge {
+      display: inline-block; font-size: 8px; font-weight: 700; color: #fff;
+      padding: 1px 5px; border-radius: 5px; max-width: 100%;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      vertical-align: bottom; margin-bottom: 3px;
+    }
+    .sched-row-foot { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .sched-row-eta { font-size: 11px; font-weight: 700; flex-shrink: 0; }
+    .sched-row-eta.due     { color: #4ade80; }
+    .sched-row-eta.soon    { color: #fbbf24; }
+    .sched-row-eta.on-time { color: #5a68b8; }
+    .sched-row-eta.late    { color: #f87171; }
+    .sched-row-eta.past    { color: #5c6286; }
+    .sched-row-time { font-size: 9px; color: #7078a8; margin-left: auto; }
+    .sched-row-status { font-size: 8px; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+    .sched-row-status.on-time  { background: #071a0f; color: #51a474; }
+    .sched-row-status.arriving { background: #071a0f; color: #4ade80; }
+    .sched-row-status.delay    { background: #1a1004; color: #fbbf24; }
+    .sched-row-status.late     { background: #1a0707; color: #f87171; }
+    .sched-empty { padding: 24px 10px; text-align: center; font-size: 11px; color: #6e74a4; font-style: italic; }
+    .arr-expand-row {
+      display: flex; align-items: center; gap: 5px;
+      padding: 5px 0; border-top: 1px solid #131628; min-width: 0;
+    }
+    .arr-expand-row:first-child { border-top: none; padding-top: 2px; }
+    .arr-exp-badge {
+      flex-shrink: 0; font-size: 7px; font-weight: 800;
+      padding: 2px 5px; border-radius: 8px; color: #fff;
+      letter-spacing: .03em; white-space: nowrap;
+      max-width: 60px; overflow: hidden; text-overflow: ellipsis;
+    }
+    .arr-exp-dest {
+      flex: 1; font-weight: 600; color: #c8d0f8; font-size: 10px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+    }
+    .arr-exp-right {
+      flex-shrink: 0; display: flex; flex-direction: column;
+      align-items: flex-end; gap: 2px;
+    }
+    .arr-exp-eta {
+      font-weight: 800; font-size: 11px; color: #c8d0ff;
+    }
+    .arr-exp-eta.due         { color: #4ade80; }
+    .arr-exp-eta.on-time     { color: #c8d0ff; }
+    .arr-exp-eta.slight-delay{ color: #fbbf24; }
+    .arr-exp-eta.late        { color: #f87171; }
+    .arr-exp-status {
+      font-size: 8px; font-weight: 700; padding: 1px 5px;
+      border-radius: 8px; white-space: nowrap; letter-spacing: .02em;
+    }
+    .arr-exp-status.on-time     { color: #4ade80; background: rgba(74,222,128,.12); }
+    .arr-exp-status.due         { color: #4ade80; background: rgba(74,222,128,.12); }
+    .arr-exp-status.slight-delay{ color: #fbbf24; background: rgba(251,191,36,.12); }
+    .arr-exp-status.late        { color: #f87171; background: rgba(248,113,113,.12); }
+    .arr-exp-ts { font-size: 9px; color: #7c8cbc; }
+
+    /* ── Overlap disambiguation picker ── */
+    .map-picker {
+      position: fixed; z-index: 2000;
+      background: #0e1020;
+      border: 1px solid #252a42;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.04);
+      min-width: 220px; max-width: 300px;
+      overflow: hidden;
+      transform-origin: bottom center;
+      animation: pickerIn .14s cubic-bezier(.2,.8,.3,1);
+      pointer-events: auto;
+    }
+    @keyframes pickerIn {
+      from { opacity:0; transform: translateX(-50%) scale(.93); }
+      to   { opacity:1; transform: translateX(-50%) scale(1);  }
+    }
+    .map-picker-hdr {
+      padding: 7px 13px 6px;
+      font-size: 8px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .12em; color: #6c729e;
+      border-bottom: 1px solid #1a1e38;
+    }
+    .map-picker-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 13px; cursor: pointer;
+      border-bottom: 1px solid #0d0f1e;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+      transition: background .1s;
+    }
+    .map-picker-item:last-child { border-bottom: none; }
+    .map-picker-item:hover  { background: #13162a; }
+    .map-picker-item:active { background: #1c2040; }
+    .map-picker-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .map-picker-body { flex: 1; min-width: 0; }
+    .map-picker-name {
+      font-size: 12px; font-weight: 700; color: #e8eaf6;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .map-picker-sub {
+      font-size: 9px; color: #7078a8; margin-top: 1px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .map-picker-type {
+      font-size: 8px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .08em;
+      color: #7078a8; flex-shrink: 0;
+    }
+    .map-picker-arr { font-size: 16px; color: #7078a8; flex-shrink: 0; line-height: 1; }
+    @media (max-width: 640px) {
+      .map-picker {
+        position: fixed !important;
+        left: 12px !important; right: 12px !important;
+        bottom: 20px !important; top: auto !important;
+        max-width: none !important;
+        border-radius: 14px;
+        transform: none !important;
+        animation: pickerUp .18s cubic-bezier(.2,.8,.3,1);
+      }
+      @keyframes pickerUp {
+        from { opacity:0; transform: translateY(14px); }
+        to   { opacity:1; transform: translateY(0);    }
+      }
+    }
+  </style>
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="net-notice"></div>
+<header>
+  <!-- SEPTA Logo: official S mark SVG + wordmark + service label -->
+  <a href="https://www.septa.org" target="_blank" rel="noopener noreferrer" class="logo" title="septa.org">
+    <div class="logo-block">
+      <img src="/septa_official.svg?v=2" class="logo-img" alt="SEPTA" />
+      <span class="logo-wordmark">SEPTA</span>
+    </div>
+    <div class="logo-sub">
+      <span class="logo-service">Regional Rail</span>
+      <span class="logo-live">Live Map</span>
+    </div>
+  </a>
+
+  <button
+    class="hdr-btn rail-alerts-header-btn"
+    id="btn-rail-alerts"
+    type="button"
+    aria-haspopup="dialog"
+    aria-controls="rail-alerts-dialog"
+    aria-label="Open rail alerts"
+    data-alert-state="loading"
+    onclick="openRailAlerts()"
+  >
+    Alerts <span class="rail-alerts-count" id="rail-alerts-count" aria-hidden="true">…</span>
+  </button>
+
+  <div class="header-divider"></div>
+
+  <div class="live-badge"><div class="live-dot"></div>Live</div>
+  <div class="train-count" id="train-count"></div>
+
+  <!-- Filter toggle -->
+  <div class="filter-toggle">
+    <button class="filter-btn active" id="btn-rail" onclick="setFilter('rail')">Rail Only</button>
+    <button class="filter-btn" id="btn-all" onclick="setFilter('all')">All Transit</button>
+  </div>
+
+  <!-- Stations toggle -->
+  <button class="hdr-btn stations-btn active" id="btn-stations" onclick="toggleStations()">
+    <span class="hdr-dot"></span>Stations
+  </button>
+
+  <!-- Legend toggle -->
+  <button class="hdr-btn legend-btn active" id="btn-legend" onclick="toggleLegend()">
+    Lines
+  </button>
+
+  <!-- My Location -->
+  <button class="hdr-btn locate-btn" id="btn-locate" onclick="toggleLocate()">
+    <span class="hdr-dot"></span>My Location
+  </button>
+
+  <div class="header-right">
+    <span class="last-update" id="last-update"></span>
+  </div>
+</header>
+
+<main><div id="map"></div></main>
+
+<!-- Legend drawer — fixed position, slides in on mobile -->
+<div id="legend-panel">
+  <div id="legend-close-bar">
+    <span id="legend-close-label">Lines &amp; Legend</span>
+    <button id="legend-close-btn" onclick="toggleLegend()" aria-label="Close legend">&#x2715;</button>
+  </div>
+  <div class="legend-body" id="legend-body"></div>
+</div>
+
+<!-- Pull-tab: always visible on mobile when legend is closed -->
+<div id="legend-fab" onclick="toggleLegend()" title="Show line legend">
+  <div id="legend-fab-dots">
+    <span style="background:#0EA5E9"></span>
+    <span style="background:#A855F7"></span>
+    <span style="background:#22C55E"></span>
+    <span style="background:#EC4899"></span>
+  </div>
+  Lines
+</div>
+
+<dialog
+  id="rail-alerts-dialog"
+  class="rail-alerts-dialog"
+  aria-labelledby="rail-alerts-title"
+  aria-describedby="rail-alerts-intro"
+>
+  <div class="rail-alerts-dialog-header">
+    <div class="rail-alerts-heading-copy">
+      <p class="rail-alerts-eyebrow">SEPTA REGIONAL RAIL</p>
+      <h2 class="rail-alerts-title" id="rail-alerts-title" tabindex="-1">Rail alerts</h2>
+      <p class="rail-alerts-intro" id="rail-alerts-intro">Service, station, parking, and accessibility updates</p>
+    </div>
+    <button class="rail-alerts-close" id="rail-alerts-close" type="button" aria-label="Close rail alerts">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none">
+        <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+  <div class="rail-alerts-feed-status" id="rail-alerts-feed-status" role="status" aria-live="polite">
+    <span class="rail-alerts-live-dot" aria-hidden="true"></span>
+    <span id="rail-alerts-feed-message">Loading SEPTA rail advisories…</span>
+  </div>
+  <div class="rail-alerts-list" id="rail-alerts-list" role="region" aria-label="Current rail advisories" tabindex="0"></div>
+</dialog>
+
+<div class="disclaimer">
+  <span class="disclaimer-seg">⚠ Unofficial community project &mdash; not affiliated with or endorsed by <a href="https://www.septa.org" target="_blank" rel="noopener">SEPTA</a></span>
+  <span class="disclaimer-dot">·</span>
+  <span class="disclaimer-seg">Live train data sourced from the <a href="https://www3.septa.org/" target="_blank" rel="noopener">SEPTA public API</a></span>
+  <span class="disclaimer-dot">·</span>
+  <span class="disclaimer-seg">SEPTA name and logo are trademarks of the Southeastern Pennsylvania Transportation Authority</span>
+</div>
+
+
+<section class="visually-hidden" aria-hidden="true">
+  <h1>SEPTA Live Map — Real-Time Train, Bus &amp; Trolley Tracker for Philadelphia</h1>
+  <p>This is an unofficial real-time map tracking SEPTA Regional Rail trains, buses, and trolleys across the Greater Philadelphia area. Vehicle positions are sourced directly from the SEPTA public API and refresh automatically every 15–30 seconds.</p>
+  <p>The map covers all SEPTA Regional Rail lines including Airport, Chestnut Hill East, Chestnut Hill West, Cynwyd, Fox Chase, Lansdale/Doylestown, Media/Wawa, Manayunk/Norristown, Paoli/Thorndale, Trenton, Warminster, West Trenton, and Wilmington/Newark. Bus and trolley routes across Philadelphia are also available.</p>
+  <p>Click or tap any vehicle marker on the map to see its current stop, next stops, arrival times, track assignment, and consist information. Use the Rail Only / All Transit toggle in the header to switch between rail-only and full network views.</p>
+</section>
+
+<noscript>
+  <div style="padding:24px 20px;color:#e8e8e8;background:#0c0f1a;font-family:sans-serif;line-height:1.6">
+    <h1 style="margin:0 0 12px;font-size:1.25rem">SEPTA Live Map — Real-Time Philadelphia Transit Tracker</h1>
+    <p style="margin:0 0 10px">This page shows live SEPTA Regional Rail, bus, and trolley positions across the Greater Philadelphia area, updated every 15–30 seconds from the SEPTA public API.</p>
+    <p style="margin:0">JavaScript is required to display the interactive map. Please enable JavaScript in your browser to track trains, buses, and trolleys in real time.</p>
+  </div>
+</noscript>
+
+<script>
+(function () {
+
+  /* ── Line colors ── */
+  var LINE_COLORS = {
+    'Airport':               '#0EA5E9',  /* sky blue    */
+    'Chestnut Hill East':    '#A855F7',  /* violet      */
+    'Chestnut Hill West':    '#22C55E',  /* green       */
+    'Cynwyd':                '#F97316',  /* orange      */
+    'Fox Chase':             '#EAB308',  /* gold        */
+    'Lansdale/Doylestown':   '#EC4899',  /* hot pink    */
+    'Manayunk/Norristown':   '#14B8A6',  /* teal        */
+    'Media/Wawa':            '#D946EF',  /* fuchsia     */
+    'Paoli/Thorndale':       '#DC2626',  /* red         */
+    'Trenton':               '#6366F1',  /* indigo      */
+    'Warminster':            '#84CC16',  /* lime        */
+    'West Trenton':          '#D4145A',  /* crimson     */
+    'Wilmington/Newark':     '#3B82F6',  /* blue        */
+  };
+
+  function lineColor(name) {
+    if (!name || name === 'Unknown') return '#666';
+    for (var k in LINE_COLORS) {
+      if (name === k || name.indexOf(k) !== -1 || k.indexOf(name) !== -1)
+        return LINE_COLORS[k];
+    }
+    return '#888';
+  }
+
+  /* ── Map ── */
+  var map = L.map('map', { center: [40.01, -75.13], zoom: 11, zoomControl: true });
+  var cartoBasemapsKey = __CARTO_BASEMAPS_KEY_JSON__;
+  var tileNotice = L.control({ position: 'bottomleft' });
+  tileNotice.onAdd = function() {
+    var el = L.DomUtil.create('div', 'map-tile-notice');
+    el.setAttribute('role', 'status');
+    el.textContent = this.message;
+    L.DomEvent.disableClickPropagation(el);
+    L.DomEvent.disableScrollPropagation(el);
+    return el;
+  };
+  function showTileNotice(message) {
+    tileNotice.message = message;
+    tileNotice.remove();
+    tileNotice.addTo(map);
+  }
+  if (cartoBasemapsKey) {
+    var tileLoadFailed = false;
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=' +
+      encodeURIComponent(cartoBasemapsKey), {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> &copy; <a href="https://carto.com/attribution/">CARTO</a>',
+      maxZoom: 19, maxNativeZoom: 18, subdomains: 'abcd'
+    }).on('loading', function() {
+      tileLoadFailed = false;
+    }).on('tileerror', function() {
+      tileLoadFailed = true;
+      showTileNotice('Map background could not load. Check the CARTO key, website restrictions, or connection.');
+    }).on('load', function() {
+      if (!tileLoadFailed) tileNotice.remove();
+    }).addTo(map);
+  } else {
+    showTileNotice('Map background unavailable: a CARTO basemaps key must be configured.');
+  }
+
+  /* ── Legend ── */
+  var isMobile = window.innerWidth < 768;
+  var legendVisible = !isMobile;  // collapsed by default on mobile, open on desktop
+
+  // Prevent map interactions from bleeding through the legend panel
+  var legendPanel = document.getElementById('legend-panel');
+  if (legendPanel) {
+    L.DomEvent.disableScrollPropagation(legendPanel);
+    L.DomEvent.disableClickPropagation(legendPanel);
+  }
+
+  function syncLegendUI() {
+    var panel = document.getElementById('legend-panel');
+    var fab   = document.getElementById('legend-fab');
+    if (panel) {
+      if (isMobile) {
+        // Mobile: slide drawer via CSS class
+        panel.classList.toggle('open', legendVisible);
+      } else {
+        // Desktop: plain show/hide, no animation needed
+        panel.style.display = legendVisible ? '' : 'none';
+      }
+    }
+    document.getElementById('btn-legend').classList.toggle('active', legendVisible);
+    // Pull-tab: visible on mobile only when drawer is closed (CSS handles desktop hide)
+    if (fab) fab.style.display = (isMobile && !legendVisible) ? 'flex' : 'none';
+  }
+
+  syncLegendUI();
+
+  window.toggleLegend = function() {
+    legendVisible = !legendVisible;
+    syncLegendUI();
+  };
+
+  /* ── Routes ── */
+  var routeGroup    = L.layerGroup().addTo(map);
+  var routeLayers   = {};
+  var routePolylines = {};   /* lineName → [[lat,lon], …] populated by loadRoutes() */
+  var routeNameById = {};
+
+  /* ── Rail alerts dialog ── */
+  var railAlertsState = { kind: 'loading', data: null, message: '' };
+  var railAlertsDialog = document.getElementById('rail-alerts-dialog');
+  var railAlertsButton = document.getElementById('btn-rail-alerts');
+  var railAlertsCount = document.getElementById('rail-alerts-count');
+  var railAlertsFeedStatus = document.getElementById('rail-alerts-feed-status');
+  var railAlertsFeedMessage = document.getElementById('rail-alerts-feed-message');
+  var railAlertsList = document.getElementById('rail-alerts-list');
+  var railAlertsHeading = document.getElementById('rail-alerts-title');
+
+  window.openRailAlerts = function() {
+    if (!railAlertsDialog || railAlertsDialog.open) return;
+    railAlertsDialog.showModal();
+    window.requestAnimationFrame(function() {
+      railAlertsHeading.focus();
+    });
+  };
+
+  document.getElementById('rail-alerts-close').addEventListener('click', function() {
+    railAlertsDialog.close();
+  });
+  railAlertsDialog.addEventListener('close', function() {
+    railAlertsButton.focus();
+  });
+  railAlertsDialog.addEventListener('click', function(event) {
+    if (event.target === railAlertsDialog) railAlertsDialog.close();
+  });
+  railAlertsDialog.addEventListener('keydown', function(event) {
+    if (event.key !== 'Tab') return;
+    var controls = railAlertsDialog.querySelectorAll('button, [tabindex="0"]');
+    var first = controls[0];
+    var last = controls[controls.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === railAlertsHeading)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  function railAlertsTime(seconds) {
+    if (seconds === null || !isFinite(seconds)) return 'time not provided';
+    var date = new Date(seconds * 1000);
+    if (!isFinite(date.getTime())) return 'time not provided';
+    return date.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  function isEpochOrNull(value) {
+    return value === null || (typeof value === 'number' && isFinite(value));
+  }
+
+  function isIdArray(value) {
+    return Array.isArray(value) && value.every(function(id) {
+      return typeof id === 'string' || (typeof id === 'number' && isFinite(id));
+    });
+  }
+
+  function isRailAlertsPayload(payload) {
+    return !!payload && typeof payload === 'object' &&
+      Array.isArray(payload.alerts) &&
+      isEpochOrNull(payload.feed_timestamp) &&
+      isEpochOrNull(payload.fetched_at) &&
+      typeof payload.stale === 'boolean' &&
+      (payload.error === null || typeof payload.error === 'string') &&
+      payload.alerts.every(function(alert) {
+        return !!alert && typeof alert === 'object' &&
+          (typeof alert.id === 'string' || (typeof alert.id === 'number' && isFinite(alert.id))) &&
+          typeof alert.header === 'string' &&
+          typeof alert.description === 'string' &&
+          isIdArray(alert.route_ids) &&
+          isIdArray(alert.stop_ids) &&
+          typeof alert.effect === 'string';
+      });
+  }
+
+  function addRailAlertText(parent, className, text) {
+    var element = document.createElement('div');
+    element.className = className;
+    element.textContent = text;
+    parent.appendChild(element);
+    return element;
+  }
+
+  function railAlertEffect(effect) {
+    var labels = {
+      NO_EFFECT: 'Information',
+      UNKNOWN_EFFECT: 'Service advisory',
+      ADDITIONAL_SERVICE: 'Additional service',
+      REDUCED_SERVICE: 'Reduced service',
+      SIGNIFICANT_DELAYS: 'Significant delays',
+      DETOUR: 'Detour',
+      STOP_MOVED: 'Stop moved',
+      NO_SERVICE: 'No service',
+      MODIFIED_SERVICE: 'Modified service',
+      OTHER_EFFECT: 'Service advisory',
+      ACCESSIBILITY_ISSUE: 'Accessibility',
+    };
+    return labels[effect] || effect.replace(/_/g, ' ').toLowerCase();
+  }
+
+  function renderRailAlerts() {
+    if (!railAlertsList) return;
+    var scrollTop = railAlertsList.scrollTop;
+    railAlertsList.replaceChildren();
+    railAlertsCount.textContent = '';
+
+    if (railAlertsState.kind === 'loading') {
+      railAlertsCount.textContent = '…';
+      railAlertsButton.dataset.alertState = 'loading';
+      railAlertsButton.setAttribute('aria-label', 'Rail alerts are loading');
+      railAlertsFeedStatus.dataset.state = 'loading';
+      railAlertsFeedMessage.textContent = 'Loading SEPTA rail advisories…';
+      addRailAlertText(railAlertsList, 'rail-alerts-empty', 'Loading rail advisories…');
+      return;
+    }
+
+    if (railAlertsState.kind === 'unavailable') {
+      railAlertsCount.textContent = '!';
+      railAlertsButton.dataset.alertState = 'error';
+      railAlertsButton.setAttribute('aria-label', 'Rail alerts are unavailable');
+      railAlertsFeedStatus.dataset.state = 'error';
+      railAlertsFeedMessage.textContent = railAlertsState.message;
+      addRailAlertText(railAlertsList, 'rail-alerts-empty', railAlertsState.message);
+      return;
+    }
+
+    var data = railAlertsState.data;
+    var stale = data.stale;
+    var hasError = !!data.error;
+    railAlertsButton.dataset.alertState = hasError ? 'error' : (stale ? 'stale' : 'fresh');
+    railAlertsCount.textContent = hasError ? '!' : (stale ? '!' : String(data.alerts.length));
+    railAlertsButton.setAttribute('aria-label',
+      hasError ? 'Rail alerts are unavailable; showing the last successful update' :
+      stale ? 'Rail alerts may be out of date' :
+      data.alerts.length + (data.alerts.length === 1 ? ' rail alert' : ' rail alerts'));
+
+    railAlertsFeedStatus.dataset.state = hasError ? 'error' : (stale ? 'stale' : 'fresh');
+    if (hasError) {
+      railAlertsFeedMessage.textContent =
+        'Feed unavailable. Showing the last successful update from ' + railAlertsTime(data.feed_timestamp) + '.';
+    } else if (stale) {
+      railAlertsFeedMessage.textContent =
+        'This feed may be out of date. Last update: ' + railAlertsTime(data.feed_timestamp) + '.';
+    } else {
+      railAlertsFeedMessage.textContent = 'Feed updated ' + railAlertsTime(data.feed_timestamp) + '.';
+    }
+
+    if (data.alerts.length === 0) {
+      addRailAlertText(
+        railAlertsList,
+        'rail-alerts-empty',
+        hasError || stale ? 'Current alert information is unavailable.' : 'No rail alerts reported.'
+      );
+      railAlertsList.scrollTop = scrollTop;
+      return;
+    }
+
+    data.alerts.forEach(function(alert) {
+      var item = document.createElement('article');
+      item.className = 'rail-alerts-item';
+      var top = document.createElement('div');
+      top.className = 'rail-alerts-item-top';
+      addRailAlertText(top, 'rail-alerts-effect', railAlertEffect(alert.effect));
+      addRailAlertText(top, 'rail-alerts-time', 'Feed update ' + railAlertsTime(data.feed_timestamp));
+      item.appendChild(top);
+      addRailAlertText(item, 'rail-alerts-item-title', alert.header || 'Regional Rail advisory');
+
+      if (alert.route_ids.length) {
+        var routeNames = alert.route_ids.map(function(id) {
+          var exactId = String(id);
+          return Object.prototype.hasOwnProperty.call(routeNameById, exactId)
+            ? routeNameById[exactId]
+            : exactId;
+        });
+        addRailAlertText(item, 'rail-alerts-routes', routeNames.join(' · '));
+      }
+      if (alert.description) {
+        addRailAlertText(item, 'rail-alerts-description', alert.description);
+      }
+      railAlertsList.appendChild(item);
+    });
+    railAlertsList.scrollTop = scrollTop;
+  }
+
+  function loadRailAlerts() {
+    fetch('/api/rail-alerts').then(function(response) {
+      if (!response.ok) throw new Error('Rail advisories are unavailable right now.');
+      return response.json();
+    }).then(function(payload) {
+      if (!isRailAlertsPayload(payload)) {
+        throw new Error('Rail advisories could not be read because the response was invalid.');
+      }
+      railAlertsState = { kind: 'data', data: payload, message: '' };
+      renderRailAlerts();
+    }).catch(function(error) {
+      railAlertsState = {
+        kind: 'unavailable',
+        data: null,
+        message: 'Rail advisories are currently unavailable. Please try again shortly.'
+      };
+      renderRailAlerts();
+    });
+  }
+
+  renderRailAlerts();
+  loadRailAlerts();
+  window.setInterval(loadRailAlerts, 60000);
+
+  function loadRoutes() {
+    return fetch('/api/routes').then(function(r){
+      if (!r.ok) throw new Error('Routes are unavailable');
+      return r.json();
+    }).then(function(geojson) {
+      routeGroup.clearLayers(); routeLayers = {};
+      routeNameById = {};
+      var html = '<div class="legend-title">Rail Lines</div>';
+      (geojson.features || []).forEach(function(f) {
+        var p = f.properties, name = p.name, color = p.color;
+        if (p.route_id !== undefined && p.route_id !== null && typeof name === 'string') {
+          routeNameById[String(p.route_id)] = name;
+        }
+        var coords = f.geometry.coordinates.map(function(c){ return [c[1],c[0]]; });
+        routePolylines[name] = coords;   /* cache for map-matching */
+        var pl = L.polyline(coords, { color: color, weight: 3, opacity: 0.7 });
+        pl.bindTooltip(name, { sticky: true });
+        pl.addTo(routeGroup);
+        routeLayers[name] = pl;
+        html += '<div class="legend-row" data-line="'+name+'">' +
+          '<div class="legend-line" style="background:'+color+'"></div>' +
+          '<div class="legend-name">'+name+'</div></div>';
+      });
+      html += '<div class="legend-sep"></div>';
+      html += '<div class="legend-title">Other Vehicles</div>';
+      html += '<div class="legend-row">' +
+        '<div class="legend-vehicle-badge" style="background:#f97316">42</div>' +
+        '<span class="legend-name">Bus (route number)</span></div>';
+      html += '<div class="legend-row">' +
+        '<div class="legend-vehicle-badge" style="background:#14b8a6">15</div>' +
+        '<span class="legend-name">Trolley (route number)</span></div>';
+      html += '<div class="legend-sep"></div>';
+      html += '<div class="legend-title">Delay</div>';
+      html += '<div class="legend-row"><div class="delay-swatch" style="background:#4ade80"></div><span class="legend-name">On time</span></div>';
+      html += '<div class="legend-row"><div class="delay-swatch" style="background:#fbbf24"></div><span class="legend-name">1–5 min late</span></div>';
+      html += '<div class="legend-row"><div class="delay-swatch delay-swatch-late" style="background:#f87171"></div><span class="legend-name">&gt;5 min late</span></div>';
+
+      var body = document.getElementById('legend-body');
+      body.innerHTML = html;
+      body.querySelectorAll('.legend-row[data-line]').forEach(function(row) {
+        row.addEventListener('click', function() {
+          var pl = routeLayers[row.dataset.line];
+          if (!pl) return;
+          if (routeGroup.hasLayer(pl)) {
+            routeGroup.removeLayer(pl);
+            row.querySelector('.legend-line').style.opacity = '0.25';
+          } else {
+            pl.addTo(routeGroup);
+            row.querySelector('.legend-line').style.opacity = '1';
+          }
+        });
+      });
+      renderRailAlerts();
+    }).catch(function(e){ console.warn('routes:', e); });
+  }
+
+  /* ── Marker design ── */
+  function delayColor(d) {
+    if (d > 5)  return '#f87171';
+    if (d > 0)  return '#fbbf24';
+    return '#4ade80';
+  }
+
+  /* Navigation-arrow SVG: a proper directional arrow (points up = north, rotated by bearing) */
+  function makeRailIcon(delayCol, lineCol, bearing) {
+    var r   = bearing || 0;
+    var cls = delayCol === '#f87171' ? 'marker-late' : '';
+    /*
+     * viewBox 34x34, center (17,17).
+     * Layers (back→front): outer glow ring | shadow | main disc |
+     *                       crosshair | fat center dot | direction chevron.
+     * Glow ring + center dot + chevron all use delay color → unmistakable.
+     */
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34">' +
+      '<g transform="rotate('+r+' 17 17)">' +
+        /* outer delay-color glow ring — the first thing your eye catches */
+        '<circle cx="17" cy="17" r="15" fill="none"' +
+          ' stroke="'+delayCol+'" stroke-width="3" opacity="0.55"/>' +
+        /* shadow disc */
+        '<circle cx="17" cy="17" r="10" fill="#000" opacity="0.45" transform="translate(0.6,0.6)"/>' +
+        /* main disc */
+        '<circle cx="17" cy="17" r="10" fill="#0d1117" stroke="'+lineCol+'" stroke-width="2.5"/>' +
+        /* crosshair in line color */
+        '<line x1="17" y1="9"  x2="17" y2="25" stroke="'+lineCol+'" stroke-width="1.5" stroke-linecap="round"/>' +
+        '<line x1="9"  y1="17" x2="25" y2="17" stroke="'+lineCol+'" stroke-width="1.5" stroke-linecap="round"/>' +
+        /* center dot — delay color, much bigger than before */
+        '<circle cx="17" cy="17" r="5" fill="'+delayCol+'"/>' +
+        /* direction chevron — delay color, bolder */
+        '<polygon points="17,1 22,9 17,6.5 12,9"' +
+          ' fill="'+delayCol+'" stroke="#0d1117" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '</g>' +
+      '</svg>';
+    return L.divIcon({
+      html: svg, className: cls,
+      iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -18]
+    });
+  }
+
+  /* SEPTA surface trolley route numbers */
+  var TROLLEY_ROUTES = new Set(['10','11','13','15','34','36','101','102']);
+
+  /*
+   * Route-badge icon for buses and trolleys.
+   * Shows the route number inside a colored pill; a delay dot sits below.
+   *   Bus    → orange  #f97316
+   *   Trolley → teal   #14b8a6
+   */
+  function makeBusIcon(routeId, isTrolley, delayCol) {
+    var bg   = isTrolley ? '#14b8a6' : '#f97316';
+    var lbl  = String(routeId || '?');
+    delayCol = delayCol || '#4ade80';
+
+    /* badge width scales with label length */
+    var bw = lbl.length <= 2 ? 24 : lbl.length === 3 ? 30 : 36;
+    var bh = 16;
+    var fs = lbl.length <= 2 ? 9 : 8;
+    var tw = bw + 4, th = bh + 9;   /* total SVG size */
+    var cx = tw / 2;
+
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="'+tw+'" height="'+th+'"' +
+        ' viewBox="0 0 '+tw+' '+th+'">' +
+        /* drop shadow */
+        '<rect x="3" y="3" width="'+bw+'" height="'+bh+'" rx="4"' +
+          ' fill="#000" opacity="0.35"/>' +
+        /* badge */
+        '<rect x="2" y="2" width="'+bw+'" height="'+bh+'" rx="4"' +
+          ' fill="'+bg+'" stroke="rgba(0,0,0,0.4)" stroke-width="1"/>' +
+        /* route label */
+        '<text x="'+cx+'" y="'+(bh/2+2+4)+'" text-anchor="middle"' +
+          ' font-family="system-ui,ui-sans-serif,sans-serif"' +
+          ' font-size="'+fs+'" font-weight="800" fill="#fff">' + lbl + '</text>' +
+        /* delay dot */
+        '<circle cx="'+cx+'" cy="'+(bh+6)+'" r="3"' +
+          ' fill="'+delayCol+'" stroke="#111" stroke-width="1"/>' +
+      '</svg>';
+
+    var cls = delayCol === '#f87171' ? 'marker-late' : '';
+    return L.divIcon({
+      html: svg, className: cls,
+      iconSize: [tw, th], iconAnchor: [cx, th/2], popupAnchor: [0, -Math.ceil(th/2)]
+    });
+  }
+
+  /* Popup for bus / trolley vehicles */
+  function busPopup(t) {
+    var isTrolley = TROLLEY_ROUTES.has(String(t.line));
+    var typeLabel = isTrolley ? 'Trolley' : 'Bus';
+    var bg       = isTrolley ? '#14b8a6' : '#f97316';
+    var delay    = t.delay_minutes || 0;
+    var dClass   = delay > 5 ? 'delay-late' : delay > 0 ? 'delay-warn' : 'delay-ok';
+    var dText    = delay > 0 ? '+' + Math.round(delay) + ' min late' : 'On time';
+
+    var html =
+      '<div class="popup-header">' +
+        '<div class="popup-line-badge" style="background:'+bg+'">' + typeLabel + ' ' + (t.line||'?') + '</div>' +
+        '<div class="popup-trainno">#' + (t.label || t.vehicle_id) + '</div>' +
+      '</div>';
+
+    html += '<table class="popup-table">';
+    if (t.direction) html += '<tr><td>Direction</td><td>' + t.direction + '</td></tr>';
+    html += '<tr><td>Status</td><td class="' + dClass + '">' + dText + '</td></tr>';
+    if (t.status && t.status !== 'On time') html += '<tr><td>Movement</td><td>' + t.status + '</td></tr>';
+    html += '</table>';
+    return html;
+  }
+
+  /* ── Parse a schedule time string → minutes until arrival (null if unparseable) ── */
+  function _minsUntil(tm) {
+    if (!tm) return null;
+    var m = tm.match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+    if (!m) return null;
+    var h = parseInt(m[1], 10);
+    var min = parseInt(m[2], 10);
+    var ampm = (m[3] || '').toUpperCase();
+    if (ampm === 'PM' && h < 12) h += 12;
+    if (ampm === 'AM' && h === 12) h = 0;
+    var now = new Date();
+    var target = new Date(now);
+    target.setHours(h, min, 0, 0);
+    if (target < now) target.setDate(target.getDate() + 1);
+    return Math.round((target - now) / 60000);
+  }
+
+  /* ── Schedule strip helper ── */
+
+  /* True if a stop has been physically served (act_tm is a real time, not blank/"na") */
+  function _stopServed(s) {
+    var v = (s.act_tm || '').trim().toLowerCase();
+    return v !== '' && v !== 'na';
+  }
+
+  /* Best time string for a stop — prefer est_tm, fall back to sched_tm.
+     SEPTA uses "12:00 am" as a sentinel meaning "no estimate". */
+  function _stopTime(s) {
+    var est = (s.est_tm || '').trim();
+    if (est && est.toLowerCase() !== '12:00 am') return est;
+    return (s.sched_tm || '').trim();
+  }
+
+  function _trackBannerHTML(num) {
+    var ties = '', i;
+    for (i = 0; i < 14; i++) {
+      ties += '<rect x="' + (i * 20) + '" y="5" width="11" height="28" rx="1.5" fill="#2a1c0e"/>';
+    }
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" class="ptb-svg" viewBox="0 0 220 38" preserveAspectRatio="none">' +
+        '<defs>' +
+          '<linearGradient id="ptbR" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%"   stop-color="#c8d8e8"/>' +
+            '<stop offset="22%"  stop-color="#8aa8c0"/>' +
+            '<stop offset="78%"  stop-color="#3a5468"/>' +
+            '<stop offset="100%" stop-color="#1e2e3a"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="ptbG" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0%"   stop-color="#3a80d800"/>' +
+            '<stop offset="35%"  stop-color="#3a80d855"/>' +
+            '<stop offset="65%"  stop-color="#3a80d855"/>' +
+            '<stop offset="100%" stop-color="#3a80d800"/>' +
+          '</linearGradient>' +
+          '<clipPath id="ptbC"><rect width="220" height="38"/></clipPath>' +
+        '</defs>' +
+        '<rect width="220" height="38" fill="#090e1a"/>' +
+        '<g clip-path="url(#ptbC)"><g class="ptb-ties-g">' + ties + '</g></g>' +
+        '<rect x="0" y="5"  width="220" height="4" fill="url(#ptbR)"/>' +
+        '<rect x="0" y="29" width="220" height="4" fill="url(#ptbR)"/>' +
+        '<rect x="0" y="4"  width="220" height="6" fill="url(#ptbG)" class="ptb-rail-glow"/>' +
+        '<rect x="0" y="28" width="220" height="6" fill="url(#ptbG)" class="ptb-rail-glow"/>' +
+      '</svg>';
+    var badge =
+      '<svg class="ptb-badge-svg" xmlns="http://www.w3.org/2000/svg"' +
+          ' viewBox="0 0 80 28" width="80" height="28">' +
+        '<polygon points="2,2 52,2 68,14 52,26 2,26"' +
+                ' fill="rgba(16,9,1,0.92)" stroke="#c8860a"' +
+                ' stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<text x="8" y="10" fill="#9a6208" font-size="6.5"' +
+              ' font-family="system-ui,sans-serif" font-weight="700"' +
+              ' letter-spacing="1">TRACK</text>' +
+        '<text x="8" y="23" fill="#f0c040" font-size="13"' +
+              ' font-family="system-ui,sans-serif" font-weight="900"' +
+              ' class="ptb-num-svg">' + num + '</text>' +
+      '</svg>';
+    return '<div class="popup-track-banner">' + svg + badge + '</div>';
+  }
+
+  function scheduleStrip(stops, nextTrack) {
+    if (!stops || !stops.length) return '';
+
+    /* Last stop confirmed physically served */
+    var passedIdx = -1;
+    stops.forEach(function(s, i) { if (_stopServed(s)) passedIdx = i; });
+    var nextIdx = passedIdx + 1;
+
+    /* ETA banner — rendered ABOVE the scrollable stop list so it is always visible */
+    var etaHtml = '';
+    if (nextIdx < stops.length) {
+      var ns  = stops[nextIdx];
+      var tm  = _stopTime(ns);
+      var minStr = '';
+      if (tm) {
+        var mins = _minsUntil(tm);
+        /* Only show countdown when the stop is genuinely imminent (≤ 90 min).
+           _minsUntil wraps past times to next-day, so large values = time already passed. */
+        if (mins !== null && mins >= 0 && mins <= 90) {
+          minStr = mins === 0 ? 'arriving now' : 'in ' + mins + ' min';
+        }
+      }
+      etaHtml = '<div class="sched-eta">' +
+        '<span class="sched-eta-label">Next stop</span>' +
+        '<span class="sched-eta-stop">' + (ns.station || '') + '</span>' +
+        (tm ? '<span class="sched-eta-time">' + tm +
+          (minStr ? ' &nbsp;\u00b7&nbsp; <strong>' + minStr + '</strong>' : '') +
+          '</span>' : '') +
+        '</div>';
+    }
+
+    /* Scrollable stop list: show current stop onward, hide earlier confirmed stops */
+    var showFrom = Math.max(0, passedIdx);
+    var stopsHtml = '';
+    stops.forEach(function(s, i) {
+      if (i < showFrom) return;
+      var tm  = _stopServed(s) ? (s.act_tm || '').trim() : _stopTime(s);
+      var cls = (i === passedIdx) ? 'current'
+              : (i  >  passedIdx) ? 'upcoming' : 'past';
+      stopsHtml += '<div class="sched-stop ' + cls + '">' +
+        '<span class="sched-name">' + s.station + '</span>' +
+        '<span class="sched-time">' + tm + '</span>' +
+        '</div>';
+    });
+
+    return '<div class="sched-strip">' + etaHtml +
+      (nextTrack ? _trackBannerHTML(nextTrack) : '') +
+      '<div class="sched-stops-scroll">' + stopsHtml + '</div>' +
+      '<div class="sched-hint">Tap map to deselect</div></div>';
+  }
+
+  /* ── Popups ── */
+  function railPopup(t, stops, nextTrack) {
+    var noSignal = (t.status === 'No Signal') || (t.delay_minutes >= 999);
+    var delay = noSignal ? 0 : (t.delay_minutes || 0);
+    var dClass = noSignal ? '' : (delay > 5 ? 'delay-late' : delay > 0 ? 'delay-warn' : 'delay-ok');
+    var dText  = noSignal ? 'No signal' : (delay > 0 ? '+'+delay.toFixed(0)+' min late' : 'On time');
+    var color  = lineColor(t.line);
+    var label  = t.trainno ? 'Train '+t.trainno : (t.label || t.vehicle_id);
+    var src    = (t.source   || '').replace(/\bUnknown\b/gi, '');
+    var dst    = (t.dest     || '').replace(/\bUnknown\b/gi, '');
+    var nxt    = (t.nextstop || '').replace(/\bUnknown\b/gi, '');
+    var dir    = (t.direction|| '').replace(/\bUnknown\b/gi, '');
+    var svc    = t.service || '';
+
+    var html = '<div class="popup-header">'+
+      '<div class="popup-trainno">'+label+'</div>'+
+      '<div class="popup-line-badge" style="background:'+color+'">'+t.line+'</div>'+
+      (svc ? '<div class="popup-service">'+svc+'</div>' : '')+
+      '</div>';
+
+    if (src || dst) {
+      html += '<div class="popup-route">'+(src||'?')+
+        '<span class="popup-arrow">→</span>'+(dst||'?')+
+        (dir ? ' '+_dirPill(dir) : '')+
+        '</div>';
+    }
+
+    html += '<div class="popup-sep"></div>';
+    html += '<div class="popup-row"><span class="popup-label">Status</span>'+
+      '<span class="popup-val '+dClass+'">'+dText+'</span></div>';
+    if (t.speed_mph > 1) {
+      html += '<div class="popup-row"><span class="popup-label">Speed</span>'+
+        '<span class="popup-val">'+t.speed_mph.toFixed(0)+' mph</span></div>';
+    }
+
+    if (stops && stops.length) {
+      html += scheduleStrip(stops, nextTrack);
+    } else {
+      if (nextTrack) {
+        html += _trackBannerHTML(nextTrack);
+      }
+      if (t.is_rail !== false) {
+        html += '<div class="sched-hint" style="margin-top:8px;padding-top:8px;border-top:1px solid #252540">Loading stops…</div>';
+      }
+    }
+
+    return html;
+  }
+
+
+  /* ── Station icon ── */
+  /* dimmed=true → faint grey  |  highlighted=true → larger, brighter */
+  function makeStationIcon(primaryLine, dimmed, highlighted) {
+    var c  = dimmed ? '#2a2a2a' : (lineColor(primaryLine) || '#4e9af1');
+    var sz = highlighted ? 20 : 16;
+    var sw = highlighted ? 3.2 : 2.5;
+    var lw = highlighted ? 2.0 : 1.6;
+    var cr = highlighted ? 3.2 : 2.0;
+    var h  = sz / 2;
+    var r  = h - 1;
+    var arm = h - 3.5;
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'">' +
+        '<circle cx="'+h+'" cy="'+h+'" r="'+r+'" fill="#000" opacity="0.35" transform="translate(0.5,0.5)"/>' +
+        '<circle cx="'+h+'" cy="'+h+'" r="'+r+'" fill="#0d1117" stroke="'+c+'" stroke-width="'+sw+'"/>' +
+        '<line x1="'+h+'" y1="'+(h-arm)+'" x2="'+h+'" y2="'+(h+arm)+'" stroke="'+c+'" stroke-width="'+lw+'" stroke-linecap="round"/>' +
+        '<line x1="'+(h-arm)+'" y1="'+h+'" x2="'+(h+arm)+'" y2="'+h+'" stroke="'+c+'" stroke-width="'+lw+'" stroke-linecap="round"/>' +
+        '<circle cx="'+h+'" cy="'+h+'" r="'+cr+'" fill="'+c+'"/>' +
+      '</svg>';
+    return L.divIcon({
+      html: svg, className: '',
+      iconSize: [sz, sz], iconAnchor: [h, h], popupAnchor: [0, -(h+2)]
+    });
+  }
+
+  /* ── Station popup ── */
+  function stationPopup(s, arrHtml) {
+    window._currentStationForModal = s;
+    var lineHtml = (s.lines || []).map(function(l) {
+      return '<span style="background:' + lineColor(l) + ';color:#fff;' +
+        'padding:2px 7px;border-radius:10px;font-size:9px;font-weight:700;' +
+        'letter-spacing:.05em;display:inline-block;margin:1px">' + l + '</span>';
+    }).join('');
+    var meta = '';
+    if (s.zone) meta += 'Zone&nbsp;<strong style="color:#888">' + s.zone + '</strong>';
+    if (s.wheelchair) meta += (meta ? '&nbsp;&nbsp;·&nbsp;&nbsp;' : '') + '&#9855;';
+    meta += (meta ? '&nbsp;&nbsp;&middot;&nbsp;&nbsp;' : '') +
+      '<button class="sched-full-btn" onclick="openFullSchedule()">Full Schedule &#8599;</button>';
+    return '<div style="font-size:13px;font-weight:800;color:#fff;' +
+        'margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #1e2245">' +
+        s.name + '</div>' +
+      (lineHtml ? '<div style="margin-bottom:5px;line-height:1.9">' + lineHtml + '</div>' : '') +
+      '<div style="color:#555;font-size:10px;margin-bottom:4px">' + meta + '</div>' +
+      '<div class="arr-divider"></div>' +
+      '<div class="arr-scroll-outer">' +
+        '<div class="arr-scroll-wrap">' +
+          '<div class="arr-scroll-cnt">' +
+            '<div style="font-size:8px;font-weight:700;text-transform:uppercase;' +
+              'letter-spacing:.1em;color:#6c729e;margin-bottom:5px">Arrivals by track</div>' +
+            (arrHtml || '<div class="arr-loading">Loading\u2026</div>') +
+          '</div>' +
+        '</div>' +
+        '<div class="arr-more-hint">' +
+          '<div class="arr-hint-chev"></div>' +
+          '<div class="arr-hint-chev"></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* Parse "h:mm AM/PM" → minutes from now (null if unparseable) */
+  function _etaMinutes(timeStr) {
+    if (!timeStr) return null;
+    var m = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
+    if (!m) return null;
+    var h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+    var pm = m[3].toUpperCase() === 'PM';
+    if (pm && h !== 12) h += 12;
+    if (!pm && h === 12) h = 0;
+    var now = new Date();
+    var then = new Date(now);
+    then.setHours(h, min, 0, 0);
+    /* Wrap to next day only if more than 20 minutes in the past.
+       This keeps recently-missed scheduled times as small negative
+       values (shown as Delayed/Departed) instead of jumping to
+       +1438 min and masking the real upcoming train on that track. */
+    if (then - now < -1200000) then.setDate(then.getDate() + 1);
+    return Math.round((then - now) / 60000);
+  }
+
+  /* ETA colour class for expanded arrival rows */
+  function _expEtaCls(eta, status) {
+    if (eta !== null && eta <= 1) return 'due';
+    var st = (status || '').toLowerCase();
+    if (st.indexOf('late') !== -1) {
+      var m = st.match(/(\d+)\s*min/);
+      return (m && parseInt(m[1]) > 5) ? 'late' : 'slight-delay';
+    }
+    return 'on-time';
+  }
+
+  /* Build arrival board — one collapsible card per track, 2-col grid.
+     Each card shows the next train; tapping expands to all upcoming. */
+  function _dirPill(dir) {
+    if (!dir || /^unknown$/i.test(dir.trim())) return '';
+    var d = dir.trim();
+    var arrow = (d === 'Inbound'  || d === 'Southbound') ? '\u2193' :
+                (d === 'Outbound' || d === 'Northbound') ? '\u2191' :
+                (d === 'Eastbound') ? '\u2192' :
+                (d === 'Westbound') ? '\u2190' : '\u2194';
+    var cls = (d === 'Inbound' || d === 'Southbound') ? ' dir-in' : ' dir-out';
+    return '<span class="dir-pill' + cls + '">' + arrow + '\u202f' + d + '</span>';
+  }
+
+  function _buildArrivalHtml(arrivals) {
+    if (!arrivals || !arrivals.length) {
+      return '<div class="arr-loading">No trains scheduled</div>';
+    }
+
+    /* Group by track, keep ALL arrivals per track */
+    var byTrack = {}, trackOrder = [];
+    arrivals.forEach(function(a) {
+      var tr = (a.track || '').trim().replace(/^[-\u2013\u2014]+$/, '');
+      var pl = (a.platform || '').trim();
+      var tk = (tr ? tr + pl : '') || '\u2013';
+      if (!byTrack[tk]) { byTrack[tk] = []; trackOrder.push(tk); }
+      byTrack[tk].push(a);
+    });
+
+    /* Sort tracks numerically, unknowns last */
+    trackOrder.sort(function(a, b) {
+      var na = parseInt(a, 10), nb = parseInt(b, 10);
+      if (!isNaN(na) && !isNaN(nb)) return na - nb;
+      if (!isNaN(na)) return -1;
+      if (!isNaN(nb)) return 1;
+      return a < b ? -1 : 1;
+    });
+
+    var total = trackOrder.length;
+    var cards = trackOrder.map(function(tk, i) {
+      var trAr  = byTrack[tk];
+      var a     = trAr[0];
+      var color = lineColor(a.line) || '#4e9af1';
+      var eta   = _etaMinutes(a.depart_time);
+      var countdown = eta === null    ? ''
+                    : eta < -1        ? 'Delayed'
+                    : eta <= 1        ? 'Due\u202fnow'
+                    : 'in\u202f' + eta + '\u202fmin';
+      var timestamp = a.depart_time || '';
+      var etaCls    = (eta !== null && eta > -1 && eta <= 1) ? ' arr-eta-due' : '';
+      var isLast    = (i === total - 1) && (total % 2 === 1);
+      var statusTxt = (a.status && a.status !== 'On Time') ? a.status : '';
+      var tkLabel   = (tk === '\u2013') ? 'Unknown' : tk;
+
+      /* Expanded rows — all arrivals for this track (always shown on expand) */
+      var expandRows = trAr.map(function(ea) {
+        var ec  = lineColor(ea.line) || '#4e9af1';
+        var ee  = _etaMinutes(ea.depart_time);
+        var ets = ea.depart_time || '';
+        var ecls = _expEtaCls(ee, ea.status);
+        /* "Due now" / "in X min" — always show countdown if computable */
+        var elbl = ee === null ? ets : (ee <= 1 ? 'Due now' : 'in\u202f' + ee + '\u202fmin');
+        var shortLine = (ea.line || '').replace(/\s+Line$/, '');
+        /* Status pill: always shown (green = On Time, amber/red = delay) */
+        var stText = (ea.status && ea.status.trim()) ? ea.status.trim() : 'On Time';
+        var stCls  = (stText === 'On Time') ? 'on-time' : ecls;
+        return '<div class="arr-expand-row" data-trainno="' + (ea.train_id || '') + '">' +
+          '<span class="arr-exp-badge" style="background:' + ec + '">' + shortLine + '</span>' +
+          '<span class="arr-exp-dest">\u2192\u202f' + (ea.destination || '') + '</span>' +
+          '<span class="arr-exp-right">' +
+            '<span class="arr-exp-eta ' + ecls + '">' + elbl + '</span>' +
+            (ee !== null && ets ? '<span class="arr-exp-ts">' + ets + '</span>' : '') +
+            '<span class="arr-exp-status ' + stCls + '">' + stText + '</span>' +
+            _dirPill(ea.direction) +
+          '</span>' +
+          '</div>';
+      }).join('');
+
+      var safeTrack = tkLabel.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+      var isRight   = (i % 2 === 1) && !isLast;  /* right-column card */
+      return '<div class="arr-track-card' + (isLast ? ' arr-track-card-full' : '') + (isRight ? ' arr-tc-right' : '') + '"' +
+          ' data-track="' + safeTrack + '">' +
+        '<div class="arr-track-label">Track <span class="arr-track-num">' + tkLabel + '</span>' +
+          '<span class="arr-expand-btn"></span>' +
+        '</div>' +
+        '<div class="arr-card-dest" style="border-left-color:' + color + '">\u2192\u202f' + (a.destination || '') + '</div>' +
+        (a.direction ? '<div class="arr-card-dir">' + _dirPill(a.direction) + '</div>' : '') +
+        '<div class="arr-card-line">' + (a.line || '') + '</div>' +
+        '<div class="arr-card-eta' + etaCls + '">' + (countdown || timestamp) + '</div>' +
+        (timestamp && countdown ? '<div class="arr-card-ts">' + timestamp + '</div>' : '') +
+        (statusTxt ? '<div class="arr-card-status">' + statusTxt + '</div>' : '') +
+        '<div class="arr-expand-panel">' +
+          '<div class="arr-expand-inner">' +
+            '<div class="arr-expand-title">Upcoming \u00b7 Track ' + tkLabel + '</div>' +
+            '<div class="arr-expand-scroll-outer">' +
+              '<div class="arr-expand-scroll-wrap"><div class="arr-expand-scroll-cnt">' + expandRows + '</div></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '</div>';
+    });
+
+    return '<div class="arr-grid">' + cards.join('') + '</div>';
+  }
+
+  /* rAF-based auto-scroll — drives scrollTop directly so it is always
+     content-aware, always starts at the top, and pauses correctly at
+     each end before reversing.
+     opts: { speed (px/s), topPause (ms), botPause (ms), initialDelay (ms) } */
+  function _startAutoScroll(wrap, opts) {
+    if (wrap._stopAutoScroll) wrap._stopAutoScroll();
+
+    /* Count scrollable items at the right DOM level.
+       Outer popup: cnt → .arr-grid → cards (grid is the single child).
+       Inner expand / schedule: cnt → rows (direct children).
+       Suppress auto-scroll when there is only one item to show. */
+    var cnt  = wrap.children[0];
+    if (!cnt) return;
+    var grid = (cnt.children.length === 1 &&
+                cnt.children[0].classList &&
+                cnt.children[0].classList.contains('arr-grid'))
+               ? cnt.children[0] : null;
+    var items = grid ? grid.children : cnt.children;
+    if (items.length < 2) return;
+
+    var MAX_SPEED  = 18;                                    /* px/s hard cap */
+    var TOP_PAUSE  = (opts && opts.topPause)     || 1800;  /* ms     */
+    var BOT_PAUSE  = (opts && opts.botPause)     || 1800;  /* ms     */
+    var INIT_DELAY = (opts && opts.initialDelay) || 600;   /* ms     */
+    /* Speed is computed after layout settles (inside scrollDown) so we
+       can measure the actual overflow and scale accordingly. */
+    var _baseSpeed = Math.min((opts && opts.speed) || 18, MAX_SPEED);
+
+    var rafId     = null;
+    var timId     = null;
+    var active    = true;
+
+
+    function stop() {
+      active = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (timId) { clearTimeout(timId);         timId = null; }
+    }
+    wrap._stopAutoScroll = stop;
+
+    ['touchstart', 'mousedown', 'wheel'].forEach(function(ev) {
+      wrap.addEventListener(ev, stop, { once: true, passive: true });
+    });
+
+    function scrollDown() {
+      if (!active) return;
+
+      /* Measure here — layout is settled by the time INIT_DELAY has elapsed */
+      wrap.scrollTop = 0;
+      var overflow = wrap.scrollHeight - wrap.clientHeight;
+
+      if (overflow <= 0) { stop(); return; } /* nothing to scroll */
+
+      /* Scale speed down for tall lists so items don't whip past unreadably.
+         Target: each full scroll takes at least ~8 s; hard cap at MAX_SPEED. */
+      var SPEED = Math.min(_baseSpeed, Math.max(10, overflow / 15));
+
+      var last = null;
+      function tick(ts) {
+        if (!active) return;
+        if (last === null) { last = ts; rafId = requestAnimationFrame(tick); return; }
+        var dt = Math.min(ts - last, 80);
+        last = ts;
+        var maxScroll = wrap.scrollHeight - wrap.clientHeight;
+        wrap.scrollTop = Math.min(wrap.scrollTop + SPEED * dt / 1000, maxScroll);
+        if (wrap.scrollTop >= maxScroll - 0.5) {
+          rafId = null;
+          timId = setTimeout(function() {
+            if (!active) return;
+            wrap.scrollTop = 0;
+            timId = setTimeout(scrollDown, TOP_PAUSE);
+          }, BOT_PAUSE);
+        } else {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    timId = setTimeout(scrollDown, INIT_DELAY);
+  }
+
+  /* Generic: attach fade + auto-scroll to any outer/wrap pair.
+     scrollOpts is forwarded to _startAutoScroll (speed / pause / initialDelay). */
+  function _applyScrollFade(wrap, scrollOpts) {
+    if (!wrap) return;
+    var outer = wrap.parentElement;
+    function _check() {
+      var atEnd      = wrap.scrollHeight - wrap.scrollTop - wrap.clientHeight < 6;
+      var noOverflow = wrap.scrollHeight <= wrap.clientHeight + 2;
+      outer.classList.toggle('fade-gone', atEnd || noOverflow);
+    }
+    wrap.removeEventListener('scroll', wrap._fadeCb);
+    wrap._fadeCb = _check;
+    wrap.addEventListener('scroll', _check, { passive: true });
+    _check();
+  }
+
+  /* Outer popup scroll-fade — default speed/pause */
+  function _attachScrollFade(popupEl) {
+    _applyScrollFade(popupEl && popupEl.querySelector('.arr-scroll-wrap'));
+  }
+
+  /* Inner expanded-panel auto-scroll at 20 px/s using scrollTop */
+  function _attachInnerScrollFade(card) {
+    var wrap = card && card.querySelector('.arr-expand-scroll-wrap');
+    if (!wrap) return;
+
+    /* Cancel any prior scroll on this wrap */
+    if (wrap._stopAutoScroll) wrap._stopAutoScroll();
+
+    var iv     = null;
+    var tid    = null;
+    var active = true;
+
+    function stop() {
+      active = false;
+      if (iv)  { clearInterval(iv);  iv  = null; }
+      if (tid) { clearTimeout(tid);  tid = null; }
+    }
+    wrap._stopAutoScroll  = stop;
+    wrap._stopInnerScroll = stop;
+
+    /* Wait for the expand-panel transition to settle (350 ms + buffer) */
+    tid = setTimeout(function() {
+      if (!active) return;
+      wrap.scrollTop = 0;
+
+      var dist = wrap.scrollHeight - wrap.clientHeight;
+      if (dist < 4) return;  /* all rows visible, nothing to scroll */
+
+      /* Outer fade indicator */
+      var outer = wrap.parentElement;
+      if (outer) outer.classList.remove('fade-gone');
+
+      function startScroll() {
+        if (!active) return;
+        /* 20 px/s → 1 px every 50 ms */
+        iv = setInterval(function() {
+          if (!active) { clearInterval(iv); iv = null; return; }
+          wrap.scrollTop += 1;
+          if (wrap.scrollTop >= wrap.scrollHeight - wrap.clientHeight) {
+            /* Reached bottom — pause, then snap to top and repeat */
+            clearInterval(iv); iv = null;
+            if (outer) outer.classList.add('fade-gone');
+            tid = setTimeout(function() {
+              if (!active) return;
+              wrap.scrollTop = 0;
+              if (outer) outer.classList.remove('fade-gone');
+              tid = setTimeout(startScroll, 1800);
+            }, 1200);
+          }
+        }, 50);
+      }
+
+      tid = setTimeout(startScroll, 400);
+
+      /* Any user interaction permanently stops auto-scroll */
+      ['touchstart', 'mousedown', 'wheel'].forEach(function(ev) {
+        wrap.addEventListener(ev, stop, { once: true, passive: true });
+      });
+    }, 400);
+  }
+
+  /* ── Popup live-poll state (one popup open at a time) ── */
+  var _popupPollId        = null;  /* setInterval for 15s arrivals refresh */
+  var _popupExpandedTrack = null;  /* data-track value of expanded card, or null */
+
+  /* Collapse all expanded cards; right-column cards use two-phase close
+     so grid-column snaps back only after the panel is already hidden */
+  function _collapseAllCards(popupEl) {
+    popupEl.querySelectorAll('.arr-track-card.arr-tc-expanded').forEach(function(card) {
+      var iw = card.querySelector('.arr-expand-scroll-wrap');
+      if (iw && iw._stopAutoScroll) iw._stopAutoScroll();
+      /* Strip instant-flag so the next user-triggered expand animates normally */
+      card.classList.remove('arr-tc-instant');
+      if (card.classList.contains('arr-tc-right')) {
+        /* Phase 1: conceal clip-path while keeping grid-column:1/-1 */
+        card.classList.add('arr-tc-collapsing');
+        card.classList.remove('arr-tc-expanded');
+        /* Phase 2: after panel is gone, let grid-column snap (invisible) */
+        setTimeout(function() { card.classList.remove('arr-tc-collapsing'); }, 300);
+      } else {
+        card.classList.remove('arr-tc-expanded');
+      }
+    });
+  }
+
+  /* Attach click handlers to all expandable track cards in a popup */
+  function _attachCardHandlers(popupEl) {
+    if (!popupEl) return;
+    popupEl.querySelectorAll('.arr-track-card').forEach(function(card) {
+      var panel = card.querySelector('.arr-expand-panel');
+      if (!panel) return;
+      card.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var already = card.classList.contains('arr-tc-expanded');
+        _collapseAllCards(popupEl);
+        if (!already) {
+          /* Expand this card */
+          _popupExpandedTrack = card.dataset.track;
+          card.classList.add('arr-tc-expanded');
+          /* Stop outer auto-scroll */
+          var ow = popupEl.querySelector('.arr-scroll-wrap');
+          if (ow && ow._stopAutoScroll) ow._stopAutoScroll();
+          /* Center the "Upcoming · Track X" title in the scroll container */
+          setTimeout(function() {
+            if (!ow) return;
+            var titleEl = card.querySelector('.arr-expand-title');
+            if (!titleEl) return;
+            var owRect    = ow.getBoundingClientRect();
+            var titleRect = titleEl.getBoundingClientRect();
+            /* Distance from top of scroll container to the title element */
+            var titleTopRel = ow.scrollTop + (titleRect.top - owRect.top);
+            /* Scroll so the title sits in the vertical centre of the visible area */
+            var target = titleTopRel - (ow.clientHeight / 2) + (titleRect.height / 2);
+            ow.scrollTop = Math.max(0, Math.round(target));
+          }, 380);
+          /* Attach inner scroll fade after animation settles */
+          setTimeout(function() { _attachInnerScrollFade(card); }, 360);
+        } else {
+          /* Collapse — restore outer auto-scroll */
+          _popupExpandedTrack = null;
+          setTimeout(function() { _attachScrollFade(popupEl); }, 200);
+        }
+      });
+    });
+
+    /* Double-tap / double-click any expand-row to fly to that train on the map.
+       Single click always stops propagation (keeps card open) but does not navigate. */
+    popupEl.querySelectorAll('.arr-expand-row[data-trainno]').forEach(function(row) {
+      var trainno = row.dataset.trainno;
+      if (!trainno) return;
+      var lastRowTap = 0;
+      row.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var now = Date.now();
+        if (now - lastRowTap < 350) {
+          _flyToSchedTrain(trainno);
+          lastRowTap = 0;
+        } else {
+          lastRowTap = now;
+        }
+      });
+    });
+  }
+
+  /* Live-poll refresh: replace the .arr-grid in-place, preserve expanded state */
+  function _refreshArrivalGrid(popupEl, arrivals) {
+    var scrollWrap = popupEl && popupEl.querySelector('.arr-scroll-wrap');
+    if (!scrollWrap) return;
+    var oldGrid = scrollWrap.querySelector('.arr-grid');
+    if (!oldGrid) return;  /* still in loading state, skip */
+
+    var expandedTrack = _popupExpandedTrack;
+
+    /* Build replacement grid */
+    var tmp = document.createElement('div');
+    tmp.innerHTML = _buildArrivalHtml(arrivals);
+    var newGrid = tmp.firstElementChild;
+    if (!newGrid) return;
+    oldGrid.parentNode.replaceChild(newGrid, oldGrid);
+
+    /* Re-attach click handlers */
+    _attachCardHandlers(popupEl);
+
+    /* Re-expand previously expanded track immediately (no animation delay) */
+    if (expandedTrack) {
+      var found = null;
+      newGrid.querySelectorAll('.arr-track-card').forEach(function(c) {
+        if (c.dataset.track === expandedTrack) found = c;
+      });
+      if (found && found.querySelector('.arr-expand-panel')) {
+        found.classList.add('arr-tc-instant', 'arr-tc-expanded');
+        _attachInnerScrollFade(found);
+      } else {
+        _popupExpandedTrack = null;
+        _attachScrollFade(popupEl);   /* track gone — restore outer scroll */
+      }
+    } else {
+      /* No card expanded — restart outer auto-scroll with refreshed content size */
+      _attachScrollFade(popupEl);
+    }
+  }
+
+  /* ── Station layer ── */
+  var stationGroup    = L.layerGroup().addTo(map);
+  var stationsVisible = true;
+  var allStations     = [];
+
+  /* ── Train-selection state (station-highlight feature) ── */
+  var selectedTrainVid = null;   /* vehicle_id of selected train, or null */
+  var highlightStops   = null;   /* Set<string> of lowercased JSON station names, null = none */
+  var schedStopMap     = {};     /* lowercased name → {station, sched_tm, est_tm, act_tm} */
+
+  /* Exact mismatches between RRSchedules API names and our station JSON names */
+  var STOP_ALIASES = {
+    'gray 30th street':     'gray 30th st station',
+    'fern rock t c':        'fern rock transit center',
+    'jenkintown wyncote':   'jenkintown-wyncote',
+    'airport terminal e f': 'airport terminals e & f',
+    'airport terminal c d': 'airport terminals c & d',
+    'neshaminy':            'neshaminy falls',
+    'newark':               'newark de'
+  };
+
+  /* Resolve an API stop name to the lower-cased JSON station name */
+  function resolveStop(apiName) {
+    var k = (apiName || '').toLowerCase().trim();
+    return STOP_ALIASES[k] || k;
+  }
+
+  function clearTrainSelection() {
+    selectedTrainVid = null;
+    highlightStops   = null;
+    schedStopMap     = {};
+    renderStations();
+  }
+
+  /* Fetch schedule + next-stop track for a rail train, update popup */
+  function onTrainClick(t, marker) {
+    if (!t.trainno) return;
+    /* Clicking the already-selected train deselects it */
+    if (selectedTrainVid === t.vehicle_id) { clearTrainSelection(); return; }
+
+    selectedTrainVid = t.vehicle_id;
+    highlightStops   = null;
+    schedStopMap     = {};
+
+    var schedFetch = fetch('/api/schedule?train=' + encodeURIComponent(t.trainno))
+      .then(function(r) { return r.json(); })
+      .catch(function() { return []; });
+
+    var nxtStop = (t.nextstop || '').replace(/\bUnknown\b/gi, '').trim();
+
+    /* Query nextstop + all tracked terminals in parallel; return first track found.
+       Center City terminals are the only SEPTA stations with platform assignments,
+       and inbound trains appear on their boards even before nextstop updates. */
+    var _TRACKED_TERMINALS = [
+      'Jefferson Station', 'Suburban Station', 'Gray 30th Street',
+      'Temple University', 'North Broad'
+    ];
+    var _trackStations = (nxtStop ? [nxtStop] : []).concat(
+      _TRACKED_TERMINALS.filter(function(s) { return s !== nxtStop; })
+    );
+    var trackFetch = Promise.all(
+      _trackStations.map(function(stn) {
+        return fetch('/api/arrivals?raw=1&station=' + encodeURIComponent(stn))
+          .then(function(r) { return r.json(); })
+          .then(function(arr) {
+            if (!Array.isArray(arr)) return '';
+            var myId = String(t.trainno).replace(/[A-Za-z]+$/, '');
+            for (var i = 0; i < arr.length; i++) {
+              var boardId = String(arr[i].train_id).replace(/[A-Za-z]+$/, '');
+              if (boardId === myId && boardId) {
+                var tr = (arr[i].track || '').trim().replace(/^[-\u2013\u2014]+$/, '');
+                var pl = (arr[i].platform || '').trim();
+                return tr ? (tr + pl) : '';
+              }
+            }
+            return '';
+          })
+          .catch(function() { return ''; });
+      })
+    ).then(function(results) {
+      for (var i = 0; i < results.length; i++) {
+        if (results[i]) return results[i];
+      }
+      return '';
+    });
+
+    Promise.all([schedFetch, trackFetch]).then(function(res) {
+      var stops = res[0];
+      var track = res[1];
+      if (selectedTrainVid !== t.vehicle_id) return;
+
+      if (stops && stops.length) {
+        var set = new Set();
+        stops.forEach(function(s) {
+          var k = resolveStop(s.station);
+          set.add(k);
+          schedStopMap[k] = s;
+        });
+        highlightStops = set;
+        renderStations();
+      }
+
+      if (marker && marker.getPopup()) {
+        marker.getPopup().setContent(railPopup(t, stops && stops.length ? stops : null, track));
+      }
+      marker._schedStops = stops && stops.length ? stops : null;
+      marker._schedTrain = t;
+      marker._nextTrack  = track;
+    }).catch(function(e) { console.warn('[onTrainClick]', e); });
+  }
+
+  function renderStations() {
+    stationGroup.clearLayers();
+    if (!stationsVisible || !allStations.length) return;
+    var zoom = map.getZoom();
+    /* Only show station labels / icons from zoom 10 up */
+    if (zoom < 10) return;
+    allStations.forEach(function(s) {
+      var key        = s.name.toLowerCase().trim();
+      var dimmed     = highlightStops !== null && !highlightStops.has(key);
+      var highlighted = highlightStops !== null &&  highlightStops.has(key);
+      var stopInfo   = highlighted ? schedStopMap[key] : null;
+
+      var icon = makeStationIcon(
+        s.lines && s.lines[0] ? s.lines[0] : '',
+        dimmed, highlighted
+      );
+
+      var tip = s.name;
+      if (stopInfo) {
+        var tm = (stopInfo.act_tm && stopInfo.act_tm.trim()) ? stopInfo.act_tm.trim()
+               : (stopInfo.est_tm && stopInfo.est_tm.trim()) ? stopInfo.est_tm.trim()
+               : (stopInfo.sched_tm || '').trim();
+        if (tm) tip += ' · ' + tm;
+      }
+
+      var m = L.marker([s.lat, s.lon], {
+        icon:         icon,
+        opacity:      dimmed ? 0.15 : 1.0,
+        zIndexOffset: highlighted ? 50 : (dimmed ? -200 : -100)
+      })
+        .bindPopup(stationPopup(s), { maxWidth: 290 })
+        .bindTooltip(tip, { direction: 'top', offset: [0, -9], opacity: 0.92 });
+      m._stationData = s;
+      /* Remove bindPopup's auto-open click; we route through _tryPick instead */
+      m.off('click');
+      m.on('click', function(e) { _tryPick(this._latlng, e.originalEvent); });
+      m.on('popupopen', function() {
+        var self = this;
+        _popupExpandedTrack = null;
+        /* Initial fetch */
+        fetch('/api/arrivals?station=' + encodeURIComponent(s.name))
+          .then(function(r) { return r.json(); })
+          .then(function(arrivals) {
+            self.setPopupContent(stationPopup(s, _buildArrivalHtml(arrivals)));
+            setTimeout(function() {
+              var el = self.getPopup().getElement();
+              _attachScrollFade(el);
+              _attachCardHandlers(el);
+            }, 200);
+          })
+          .catch(function() {
+            self.setPopupContent(stationPopup(s,
+              '<div class="arr-loading">Could not load trains</div>'));
+            setTimeout(function() { _attachScrollFade(self.getPopup().getElement()); }, 200);
+          });
+        /* Live poll every 15 s */
+        if (_popupPollId) clearInterval(_popupPollId);
+        _popupPollId = setInterval(function() {
+          var popupEl = self.getPopup && self.getPopup() && self.getPopup().getElement();
+          if (!popupEl) return;
+          fetch('/api/arrivals?station=' + encodeURIComponent(s.name))
+            .then(function(r) { return r.json(); })
+            .then(function(arrivals) { _refreshArrivalGrid(popupEl, arrivals); })
+            .catch(function() {});
+        }, 15000);
+      });
+      m.on('popupclose', function() {
+        /* Stop live poll */
+        if (_popupPollId) { clearInterval(_popupPollId); _popupPollId = null; }
+        _popupExpandedTrack = null;
+        var popupEl = this.getPopup && this.getPopup() && this.getPopup().getElement();
+        /* Stop outer auto-scroll */
+        var ow = popupEl && popupEl.querySelector('.arr-scroll-wrap');
+        if (ow && ow._stopAutoScroll) ow._stopAutoScroll();
+        /* Stop inner auto-scroll if a card was expanded */
+        var iw = popupEl && popupEl.querySelector('.arr-expand-scroll-wrap');
+        if (iw && iw._stopAutoScroll) iw._stopAutoScroll();
+      });
+      stationGroup.addLayer(m);
+    });
+  }
+
+  function loadStations() {
+    fetch('/api/stations')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        allStations = data;
+        renderStations();
+      })
+      .catch(function(e) { console.warn('stations:', e); });
+  }
+
+  map.on('zoomend', renderStations);
+
+
+  /* ── Full station schedule modal ── */
+  var _schedModalEl     = null;
+  var _schedModalPollId = null;
+  var _schedModalStn    = null;
+
+  window.openFullSchedule = function() {
+    if (window._currentStationForModal) _openScheduleModal(window._currentStationForModal);
+  };
+
+  function _openScheduleModal(s) {
+    _closeScheduleModal();
+    _schedModalStn = s;
+    var ov = document.createElement('div');
+    ov.className = 'sched-modal-overlay';
+    ov.addEventListener('click', function(e) { if (e.target === ov) _closeScheduleModal(); });
+    var modal = document.createElement('div');
+    modal.className = 'sched-modal';
+    modal.innerHTML =
+      '<div class="sched-modal-hdr">' +
+        '<div class="sched-modal-title">' +
+          '<div class="sched-modal-name">' + (s.name || '') + '</div>' +
+          '<div class="sched-modal-sub">Live Track Schedule</div>' +
+        '</div>' +
+        '<span class="sched-modal-upd">Live \u00b7 15s</span>' +
+        '<button class="sched-modal-x" onclick="_closeScheduleModal()" aria-label="Close">\u00d7</button>' +
+      '</div>' +
+      '<div class="sched-modal-body" id="sched-body"><div class="sched-empty">Loading\u2026</div></div>';
+    ov.appendChild(modal);
+    document.body.appendChild(ov);
+    _schedModalEl = ov;
+    L.DomEvent.disableClickPropagation(modal);
+    L.DomEvent.disableScrollPropagation(modal);
+    _fetchSchedule();
+    _schedModalPollId = setInterval(_fetchSchedule, 15000);
+  }
+
+  function _closeScheduleModal() {
+    if (_schedModalPollId) { clearInterval(_schedModalPollId); _schedModalPollId = null; }
+    if (_schedModalEl)     { _schedModalEl.remove(); _schedModalEl = null; }
+    _schedModalStn = null;
+  }
+  window._closeScheduleModal = _closeScheduleModal;
+
+  function _flyToSchedTrain(trainno) {
+    var match = null;
+    for (var i = 0; i < _liveTrains.length; i++) {
+      if (_liveTrains[i].trainno === String(trainno)) { match = _liveTrains[i]; break; }
+    }
+    if (!match || !markers[match.vehicle_id]) return;
+    var m = markers[match.vehicle_id];
+    _closeScheduleModal();
+    map.setView(m.getLatLng(), Math.max(map.getZoom(), 13), { animate: true });
+    setTimeout(function() { m.openPopup(); }, 350);
+  }
+
+  function _fetchSchedule() {
+    if (!_schedModalStn) return;
+    fetch('/api/arrivals?station=' + encodeURIComponent(_schedModalStn.name))
+      .then(function(r) { return r.json(); })
+      .then(_renderScheduleCols)
+      .catch(function() {});
+  }
+
+  function _renderScheduleCols(arrivals) {
+    var body = document.getElementById('sched-body');
+    if (!body) return;
+    if (!arrivals || !arrivals.length) {
+      body.innerHTML = '<div class="sched-empty">No trains scheduled</div>';
+      return;
+    }
+
+    /* Group by track, sort numerically */
+    var byTrack = {}, order = [];
+    arrivals.forEach(function(a) {
+      var tr = (a.track || '').trim().replace(/^[-\u2013\u2014]+$/, '');
+      var pl = (a.platform || '').trim();
+      var tk = (tr ? tr + pl : '') || '\u2013';
+      if (!byTrack[tk]) { byTrack[tk] = []; order.push(tk); }
+      byTrack[tk].push(a);
+    });
+    order.sort(function(a, b) {
+      var na = parseInt(a, 10), nb = parseInt(b, 10);
+      if (!isNaN(na) && !isNaN(nb)) return na - nb;
+      return isNaN(na) ? 1 : -1;
+    });
+
+    var html = order.map(function(tk) {
+      var tkLabel = (tk === '\u2013') ? 'Unknown' : tk;
+      var trains = byTrack[tk];
+      var rows = trains.map(function(a) {
+        var eta  = _etaMinutes(a.depart_time);
+        var gone = eta !== null && eta < -1;
+        var due  = eta !== null && eta <= 1 && !gone;
+        var etaLbl, etaCls;
+        if      (gone)          { etaLbl = 'Departed';                  etaCls = 'past';    }
+        else if (eta === null)  { etaLbl = a.depart_time || '\u2013';   etaCls = 'on-time'; }
+        else if (due)           { etaLbl = 'Due now';                   etaCls = 'due';     }
+        else {
+          etaLbl = 'in\u202f' + eta + '\u202fmin';
+          var st = (a.status || '').toLowerCase();
+          etaCls = eta <= 4 ? 'soon' : st.indexOf('late') !== -1 ? 'late' : 'on-time';
+        }
+        var stTxt = (a.status && a.status.trim()) || 'On Time';
+        var stCls = stTxt === 'On Time' ? 'on-time'
+                  : due                  ? 'arriving'
+                  : etaCls === 'late'    ? 'late'
+                  : etaCls === 'soon'    ? 'delay' : 'on-time';
+        var color  = lineColor(a.line) || '#4e9af1';
+        var badge  = (a.line || '').replace(/\s+Line$/i, '');
+        var rowCls = gone ? 'past' : due ? 'arriving' : 'upcoming';
+        var liveLink = !gone ? ' live-link' : '';
+        return '<div class="sched-row ' + rowCls + liveLink + '" data-trainno="' + (a.train_id || '') + '">' +
+          '<div class="sched-row-dest">\u2192\u202f' + (a.destination || '') + '</div>' +
+          '<span class="sched-row-badge" style="background:' + color + '">' + badge + '</span>' +
+          '<div class="sched-row-foot">' +
+            '<span class="sched-row-eta ' + etaCls + '">' + etaLbl + '</span>' +
+            (!gone && a.depart_time && eta !== null
+              ? '<span class="sched-row-time">' + a.depart_time + '</span>' : '') +
+            '<span class="sched-row-status ' + stCls + '">' + stTxt + '</span>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+      var cnt = trains.length + (trains.length === 1 ? ' train' : ' trains');
+      return '<div class="sched-col">' +
+        '<div class="sched-col-hd">' +
+          '<div class="sched-col-track">Track\u00a0<span>' + tkLabel + '</span></div>' +
+          '<div class="sched-col-count">' + cnt + '</div>' +
+        '</div>' +
+        '<div class="sched-col-outer">' +
+          '<div class="sched-col-rows"><div class="sched-col-cnt">' + rows + '</div></div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    body.innerHTML = html;
+
+    /* Attach fly-to-train handlers on live rows */
+    var isTouchDev = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+    body.querySelectorAll('.sched-row.live-link[data-trainno]').forEach(function(row) {
+      var trainno = row.dataset.trainno;
+      if (!trainno) return;
+      var lastTap = 0;
+      row.addEventListener('click', function(e) {
+        if (isTouchDev) {
+          var now = Date.now();
+          if (now - lastTap < 350) { e.stopPropagation(); _flyToSchedTrain(trainno); lastTap = 0; }
+          else { lastTap = now; }
+        } else {
+          _flyToSchedTrain(trainno);
+        }
+      });
+    });
+
+    /* After layout settles: attach fade indicator + auto-scroll per column */
+    setTimeout(function() {
+      body.querySelectorAll('.sched-col-rows').forEach(function(rowsEl) {
+        var outer = rowsEl.closest('.sched-col-outer');
+        function chkFade() {
+          if (!outer) return;
+          var atBot = rowsEl.scrollHeight - rowsEl.scrollTop - rowsEl.clientHeight < 6;
+          outer.classList.toggle('fg', atBot || rowsEl.scrollHeight <= rowsEl.clientHeight + 2);
+        }
+        rowsEl.addEventListener('scroll', chkFade, { passive: true });
+        chkFade();
+      });
+    }, 60);
+  }
+
+  /* ── Overlap disambiguation picker ── */
+  var _pickerEl = null;
+
+  function _hidePicker() {
+    if (_pickerEl) { _pickerEl.remove(); _pickerEl = null; }
+  }
+
+  function _collectNearby(latlng) {
+    var pt = map.latLngToContainerPoint(latlng);
+    var R  = 34; /* pixel hit radius */
+    var items = [];
+
+    /* Rail / bus / trolley train markers */
+    Object.keys(markers).forEach(function(vid) {
+      var m = markers[vid];
+      if (!m._latlng) return;
+      var mp = map.latLngToContainerPoint(m._latlng);
+      if (Math.abs(mp.x - pt.x) <= R && Math.abs(mp.y - pt.y) <= R) {
+        var t = m._trainData || {};
+        var isRailItem = t.is_rail !== false && t.line && t.line !== 'Unknown';
+        items.push({ kind: isRailItem ? 'train' : 'bus', marker: m, data: t });
+      }
+    });
+
+    /* Station markers */
+    stationGroup.eachLayer(function(m) {
+      if (!m._latlng || !m._stationData) return;
+      var mp = map.latLngToContainerPoint(m._latlng);
+      if (Math.abs(mp.x - pt.x) <= R && Math.abs(mp.y - pt.y) <= R) {
+        items.push({ kind: 'station', marker: m, data: m._stationData });
+      }
+    });
+
+    return items;
+  }
+
+  function _openPickerItem(item) {
+    if (item.kind === 'train') {
+      item.marker.openPopup();
+      onTrainClick(item.data, item.marker);
+    } else {
+      item.marker.openPopup();
+    }
+  }
+
+  function _showPicker(items, nativeEvent) {
+    _hidePicker();
+    map.closePopup();
+    var el = document.createElement('div');
+    el.className = 'map-picker';
+
+    var html = '<div class="map-picker-hdr">' + items.length + ' items here</div>';
+    items.forEach(function(item, i) {
+      var color, name, sub, typeLabel;
+      if (item.kind === 'train' || item.kind === 'bus') {
+        var t = item.data;
+        color     = lineColor(t.line) || '#4e9af1';
+        name      = 'Train\u00a0' + (t.trainno || t.vehicle_id || '');
+        sub       = (t.line || '') + (t.destination ? '\u00a0\u2192 ' + t.destination : '');
+        typeLabel = item.kind === 'bus' ? 'Bus' : 'Rail';
+      } else {
+        var s = item.data;
+        color     = lineColor((s.lines || [])[0]) || '#7880b8';
+        name      = s.name || 'Station';
+        sub       = (s.lines || []).slice(0, 3).join(', ');
+        typeLabel = 'Station';
+      }
+      html += '<div class="map-picker-item" data-idx="' + i + '">' +
+        '<div class="map-picker-dot" style="background:' + color + '"></div>' +
+        '<div class="map-picker-body">' +
+          '<div class="map-picker-name">' + name + '</div>' +
+          '<div class="map-picker-sub">' + sub + '</div>' +
+        '</div>' +
+        '<div class="map-picker-type">' + typeLabel + '</div>' +
+        '<div class="map-picker-arr">›</div>' +
+      '</div>';
+    });
+    el.innerHTML = html;
+
+    el.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var row = e.target.closest('[data-idx]');
+      if (!row) return;
+      _hidePicker();
+      _openPickerItem(items[parseInt(row.dataset.idx, 10)]);
+    });
+
+    /* Position above the tap point; clamp after paint */
+    var cx = nativeEvent ? nativeEvent.clientX : window.innerWidth  / 2;
+    var cy = nativeEvent ? nativeEvent.clientY : window.innerHeight / 2;
+    el.style.left      = cx + 'px';
+    el.style.top       = (cy - 8) + 'px';
+    el.style.transform = 'translateX(-50%) translateY(-100%)';
+    document.body.appendChild(el);
+    _pickerEl = el;
+
+    /* Clamp horizontally & flip below if too close to top */
+    requestAnimationFrame(function() {
+      if (!_pickerEl) return;
+      var r  = el.getBoundingClientRect();
+      var dx = 0;
+      if (r.left  < 8)                      dx = 8 - r.left;
+      else if (r.right > window.innerWidth - 8) dx = window.innerWidth - 8 - r.right;
+      if (dx) el.style.left = (cx + dx) + 'px';
+      if (r.top < 8) {
+        el.style.top       = (cy + 8) + 'px';
+        el.style.transform = 'translateX(-50%)';
+      }
+    });
+
+    map.once('movestart', _hidePicker);
+    map.once('zoomstart', _hidePicker);
+  }
+
+  function _tryPick(latlng, nativeEvent) {
+    var items = _collectNearby(latlng);
+    if (items.length <= 1) {
+      if (items[0]) _openPickerItem(items[0]);
+    } else {
+      _showPicker(items, nativeEvent);
+    }
+  }
+
+  /* Click on blank map → hide picker + deselect train */
+  map.on('click', function() { _hidePicker(); clearTrainSelection(); });
+
+  /* ── Exposed stations toggle ── */
+  window.toggleStations = function() {
+    stationsVisible = !stationsVisible;
+    document.getElementById('btn-stations').classList.toggle('active', stationsVisible);
+    renderStations();
+  };
+
+  /* ── Map-matching ── */
+  /*
+   * Project point P onto segment AB using perpendicular projection.
+   * Works in (lat, lon) space with a cosine correction on longitude
+   * so distances are roughly metric at any latitude.
+   * Returns { lat, lon, dist2, bearing } where dist2 is in degrees².
+   */
+  function _projectSegment(pLat, pLon, aLat, aLon, bLat, bLon) {
+    var cosA  = Math.cos(aLat * Math.PI / 180);
+    var apLat = pLat - aLat,        apLon = (pLon - aLon) * cosA;
+    var abLat = bLat - aLat,        abLon = (bLon - aLon) * cosA;
+    var ab2   = abLat * abLat + abLon * abLon;
+    var t     = ab2 > 0 ? Math.max(0, Math.min(1, (apLat*abLat + apLon*abLon) / ab2)) : 0;
+    var sLat  = aLat + t * (bLat - aLat);
+    var sLon  = aLon + t * (bLon - aLon);
+    var dLat  = pLat - sLat, dLon = (pLon - sLon) * cosA;
+    /* bearing of the A→B direction (degrees, 0 = north) */
+    var bear  = (Math.atan2(abLon, abLat) * 180 / Math.PI + 360) % 360;
+    return { lat: sLat, lon: sLon, dist2: dLat*dLat + dLon*dLon, bearing: bear };
+  }
+
+  /* Maximum allowable snap distance — ~2 km expressed as degrees² */
+  var MAX_SNAP2 = 0.018 * 0.018;   /* 0.018° ≈ 2 km */
+
+  /*
+   * Snap (lat,lon) to the nearest point on the named route polyline.
+   * rawBearing is used to resolve the 180° ambiguity of segment direction.
+   * Returns { lat, lon, bearing } or null if the point is too far from the route.
+   */
+  function snapToRoute(lat, lon, lineName, rawBearing) {
+    var pts = routePolylines[lineName];
+    if (!pts || pts.length < 2) return null;
+
+    var best = null;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var r = _projectSegment(lat, lon, pts[i][0], pts[i][1], pts[i+1][0], pts[i+1][1]);
+      if (!best || r.dist2 < best.dist2) best = r;
+    }
+
+    /* Reject if the raw position is too far from the route */
+    if (!best || best.dist2 > MAX_SNAP2) return null;
+
+    /*
+     * The polyline segment gives us a bearing in [0, 360) but the train
+     * could be travelling in the opposite direction on the same track.
+     * Pick whichever direction is within 90° of the raw GPS bearing.
+     */
+    var raw  = rawBearing || 0;
+    var fwd  = best.bearing;
+    var rev  = (fwd + 180) % 360;
+    var diffFwd = Math.abs(((fwd - raw + 540) % 360) - 180);
+    var diffRev = Math.abs(((rev - raw + 540) % 360) - 180);
+
+    return { lat: best.lat, lon: best.lon, bearing: diffFwd <= diffRev ? fwd : rev };
+  }
+
+  /*
+   * Find the nearest live rail train within maxDistM metres of (lat, lon).
+   * Returns { train, distM } or null.
+   * Uses actual train GPS positions — far more stable than polyline proximity
+   * in centre-city where many lines share the same physical track.
+   */
+  /*
+   * Effective distance from (lat,lon) to a train, accounting for API staleness.
+   * Returns min(actual_dist, dead_reckoned_dist) so:
+   *   - Stopped trains: actual ≈ 0, DR is wrong → min picks actual ✓
+   *   - Moving trains:  actual is stale (train moved), DR extrapolates forward → min picks DR ✓
+   */
+  function _trainEffectiveDist(t, lat, lon, cosA) {
+    var dlat = (t.lat - lat) * 111000;
+    var dlon = (t.lon - lon) * 111000 * cosA;
+    var dActual = Math.sqrt(dlat * dlat + dlon * dlon);
+
+    var ageS = t._fetchedAt ? Math.min((Date.now() - t._fetchedAt) / 1000, 50) : 0;
+    if (ageS < 1) return dActual;  /* fresh data — skip extrapolation */
+    var bear = (t.bearing || 0) * Math.PI / 180;
+    var dist = _DR_SPEED * ageS;
+    var eLat = t.lat + dist * Math.cos(bear) / 111000;
+    var eLon = t.lon + dist * Math.sin(bear) / (111000 * cosA);
+    var dlat2 = (eLat - lat) * 111000;
+    var dlon2 = (eLon - lon) * 111000 * cosA;
+    var dEst  = Math.sqrt(dlat2 * dlat2 + dlon2 * dlon2);
+    return Math.min(dActual, dEst);
+  }
+
+  function _nearestRailTrain(lat, lon, maxDistM) {
+    var best = null, bestDist = Infinity;
+    var cosA = Math.cos(lat * Math.PI / 180);
+    _liveTrains.forEach(function(t) {
+      var d = _trainEffectiveDist(t, lat, lon, cosA);
+      if (d < maxDistM && d < bestDist) { bestDist = d; best = t; }
+    });
+    return best ? { train: best, distM: bestDist } : null;
+  }
+
+  /*
+   * Like _nearestRailTrain but restricted to a specific line name.
+   * Uses a generous maxDistM (the train moves between 30-second API updates).
+   */
+  function _nearestRailTrainOnLine(lat, lon, lineName, maxDistM) {
+    var best = null, bestDist = Infinity;
+    var cosA = Math.cos(lat * Math.PI / 180);
+    _liveTrains.forEach(function(t) {
+      if (t.line !== lineName) return;
+      var d = _trainEffectiveDist(t, lat, lon, cosA);
+      if (d < maxDistM && d < bestDist) { bestDist = d; best = t; }
+    });
+    return best ? { train: best, distM: bestDist } : null;
+  }
+
+  /*
+   * Like snapUserToAnyRoute but restricted to one specific named rail line.
+   * Uses a 2 km threshold — once locked we know which line, so we can afford
+   * to be generous and survive brief GPS wander.
+   */
+  var USER_SNAP_LOCKED2 = 0.018 * 0.018;   /* ~1.8 km generous snap when locked */
+  function snapToNamedRoute(lat, lon, rawBearing, lineName) {
+    var pts = routePolylines[lineName];
+    if (!pts || pts.length < 2) return null;
+    var best = null;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var r = _projectSegment(lat, lon, pts[i][0], pts[i][1], pts[i+1][0], pts[i+1][1]);
+      if (r.dist2 < USER_SNAP_LOCKED2 && (!best || r.dist2 < best.dist2)) best = r;
+    }
+    if (!best) return null;
+    var fwd  = best.bearing;
+    var rev  = (fwd + 180) % 360;
+    var raw  = rawBearing || 0;
+    var dFwd = Math.abs(((fwd - raw + 540) % 360) - 180);
+    var dRev = Math.abs(((rev - raw + 540) % 360) - 180);
+    return {
+      lat:      best.lat,
+      lon:      best.lon,
+      bearing:  dFwd <= dRev ? fwd : rev,
+      lineName: lineName,
+      color:    LINE_COLORS[lineName] || '#0097d6'
+    };
+  }
+
+
+  /* ── Live train cache (updated by updateMarkers, read by locate logic) ── */
+  var _liveTrains = [];   /* flat list of all rail trains from last fetch */
+
+  /* ── Smooth marker animation ──────────────────────────────────────────────
+   * When the 30-second API update arrives, rail markers glide from their
+   * current displayed position to the new API position rather than teleporting.
+   * Non-rail markers (buses, trolleys) still snap immediately.
+   * _animTarget[vid] — latest API-snapped position for this vehicle
+   * _animFromPos[vid] — displayed position at the moment the target last changed
+   * ANIM_TRANS_MS    — how long the glide takes (ease-in/out curve)
+   * ──────────────────────────────────────────────────────────────────────── */
+  var _animTarget  = {};    /* vid → { lat, lon, updatedAt } */
+  var _animFromPos = {};    /* vid → { lat, lon } */
+  var _rafId       = null;  /* requestAnimationFrame handle; null when idle */
+  var ANIM_TRANS_MS = 2000; /* 2-second glide on each data update */
+
+  /* ── State ── */
+  var markers    = {};
+  var filterMode = 'rail';   /* 'rail' | 'all' */
+  var countEl    = document.getElementById('train-count');
+  var updateEl   = document.getElementById('last-update');
+
+  /* ── Exposed toggle handler ── */
+  window.setFilter = function(mode) {
+    if (filterMode === mode) return;
+    filterMode = mode;
+    document.getElementById('btn-rail').classList.toggle('active', mode === 'rail');
+    document.getElementById('btn-all').classList.toggle('active',  mode === 'all');
+    document.getElementById('btn-all').classList.toggle('all-mode', mode === 'all');
+    fetchTrains();
+  };
+
+  /* ── Fetch & render ── */
+  function updateMarkers(trains) {
+    /* Keep a fresh snapshot of rail trains for the locate-on-train feature.
+       Stamp each entry with the fetch time so dead-reckoning can estimate
+       how far the train has moved since the data was last received. */
+    var _now = Date.now();
+    _liveTrains = trains.filter(function(t) {
+      return t.is_rail !== false && t.line && t.line !== 'Unknown' &&
+             !isNaN(t.lat) && !isNaN(t.lon);
+    }).map(function(t) {
+      return Object.assign({}, t, { _fetchedAt: _now });
+    });
+
+    var seen = {};
+    trains.forEach(function(t) {
+      var vid = t.vehicle_id;
+      if (!vid || isNaN(t.lat) || isNaN(t.lon)) return;
+      seen[vid] = true;
+
+      var isRail    = t.is_rail !== false && t.line && t.line !== 'Unknown';
+      var isTrolley = !isRail && TROLLEY_ROUTES.has(String(t.line));
+
+      /* Map-match rail trains onto their route polyline */
+      var dispLat = t.lat, dispLon = t.lon, dispBear = t.bearing;
+      if (isRail) {
+        var snapped = snapToRoute(t.lat, t.lon, t.line, t.bearing);
+        if (snapped) { dispLat = snapped.lat; dispLon = snapped.lon; dispBear = snapped.bearing; }
+      }
+
+      var delCol   = delayColor(t.delay_minutes || 0);
+      var icon     = isRail
+        ? makeRailIcon(delCol, lineColor(t.line), dispBear)
+        : makeBusIcon(t.line, isTrolley, delCol);
+
+      /* For the popup: if this is the selected train and we already have
+         schedule data cached, inject it; otherwise show the base popup. */
+      var cachedStops = (isRail && markers[vid] && markers[vid]._schedStops &&
+                         markers[vid]._schedTrain &&
+                         markers[vid]._schedTrain.vehicle_id === t.vehicle_id)
+                        ? markers[vid]._schedStops : null;
+      var cachedTrack = (isRail && markers[vid]) ? (markers[vid]._nextTrack || '') : '';
+      var content  = isRail ? railPopup(t, cachedStops, cachedTrack) : busPopup(t);
+
+      /* Icon key: only rebuild the SVG when visual state actually changes */
+      var iconKey = delCol + '|' + (Math.round(dispBear / 5) * 5);
+
+      if (markers[vid]) {
+        markers[vid]._trainData = t;  // always keep freshest data for click handler
+        if (markers[vid]._iconKey !== iconKey) {
+          markers[vid].setIcon(icon);
+          markers[vid]._iconKey = iconKey;
+        }
+        /* Don't overwrite popup content when it is open with a loaded schedule strip */
+        var schedLoaded = !!(markers[vid]._schedStops && markers[vid]._schedStops.length);
+        if (!markers[vid].isPopupOpen() || !schedLoaded) {
+          markers[vid].getPopup().setContent(content);
+        }
+        if (isRail) {
+          /* Rail: glide to new position — save where the marker currently is as
+             the animation start, then kick off the rAF loop to drive setLatLng. */
+          var curLL = markers[vid].getLatLng();
+          _animFromPos[vid] = { lat: curLL.lat, lon: curLL.lng };
+          _animTarget[vid]  = { lat: dispLat, lon: dispLon, updatedAt: _now };
+          _startTrainAnim();
+        } else {
+          markers[vid].setLatLng([dispLat, dispLon]);
+        }
+      } else {
+        var m = L.marker([dispLat, dispLon], { icon: icon }).bindPopup(content, { maxWidth: 300 });
+        m._trainData = t;
+        m._iconKey = iconKey;
+        if (isRail) {
+          m.on('click', function(e) { _tryPick(this._latlng, e.originalEvent); });
+          /* New marker: place immediately at final position (no prior position to glide from) */
+          _animTarget[vid] = { lat: dispLat, lon: dispLon, updatedAt: _now - ANIM_TRANS_MS };
+        }
+        m.addTo(map);
+        markers[vid] = m;
+      }
+    });
+
+    Object.keys(markers).forEach(function(vid) {
+      if (!seen[vid]) {
+        map.removeLayer(markers[vid]);
+        delete markers[vid];
+        delete _animTarget[vid];
+        delete _animFromPos[vid];
+      }
+    });
+
+    var railCount = trains.filter(function(t){ return t.is_rail !== false && t.line && t.line !== 'Unknown'; }).length;
+    var total = Object.keys(markers).length;
+    if (filterMode === 'all') {
+      countEl.innerHTML = '<strong>'+total+'</strong> vehicles &nbsp;·&nbsp; <strong>'+railCount+'</strong> rail';
+    } else {
+      countEl.innerHTML = '<strong>'+railCount+'</strong> train'+(railCount!==1?'s':'');
+    }
+
+    var now = new Date();
+    updateEl.textContent = 'Updated '+now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  }
+
+  var _fetchController = null;
+  function fetchTrains() {
+    if (_fetchController) { _fetchController.abort(); }
+    _fetchController = new AbortController();
+    var url = filterMode === 'all' ? '/api/trains?filter=all' : '/api/trains';
+    fetch(url, { signal: _fetchController.signal })
+      .then(function(r){ return r.json(); })
+      .then(function(trains) {
+        _fetchController = null;
+        if (!trains || trains.length === 0) return; // keep last-known positions; never blank the map
+        updateMarkers(trains);
+      })
+      .catch(function(e){
+        if (e.name !== 'AbortError') console.warn('trains fetch error:', e);
+      });
+  }
+
+  /* ── Live Location ── */
+  var locateWatchId  = null;
+  var locateMarker   = null;
+  var locateCircle   = null;
+  var locateTracking = false;
+  var locateLastPos  = null;    /* { lat, lon, time } for derived speed */
+
+  /* ── Vehicle-detection state machine ── */
+  var locateSnapState   = 'idle'; /* 'idle' | 'candidate' | 'locked'                   */
+  var locateSnapLine    = null;   /* line name once locked                              */
+  var locateSnapTrainId = null;   /* vehicle_id of the matched train once locked        */
+  var locateCandTrain   = null;   /* candidate train object during 'candidate' phase    */
+  var locateCandSince   = null;   /* ms timestamp when candidate phase started          */
+  var locateUnqualSince = null;   /* ms timestamp when locked state started failing     */
+
+  var CAND_QUALIFY_MS = 9000;    /* must stay near a train for 9 s before locking      */
+  var LOCK_RELEASE_MS = 5000;    /* must lose the train for 5 s before releasing        */
+  var VEH_SPEED_MS    =   4.5;   /* ≥ 4.5 m/s (~10 mph) = vehicle, not walking         */
+  var CAND_DIST_M     =   500;   /* within 500 m of (actual OR dead-reckoned) train pos */
+  var LOCK_DIST_M     =  1500;   /* generous 1.5 km for locked state (train moves)     */
+  var _DR_SPEED       =    22;   /* dead-reckoning speed m/s (~49 mph, typical cruising)*/
+
+  /* Plain blue dot — used when off-rail or stationary */
+  function makeUserDotIcon() {
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">' +
+        '<circle cx="11" cy="11" r="10" fill="#4e9af1" fill-opacity="0.18" stroke="#4e9af1" stroke-width="1.5"/>' +
+        '<circle cx="11" cy="11" r="5"  fill="#4e9af1"/>' +
+        '<circle cx="11" cy="11" r="3.5" fill="#fff" fill-opacity="0.9"/>' +
+      '</svg>';
+    return L.divIcon({ html: svg, className: '', iconSize: [22,22], iconAnchor: [11,11] });
+  }
+
+  /*
+   * Directional arrow — shown when user is on a rail line and moving.
+   * Styled distinctly from train arrows: larger, white chevron, dashed
+   * orbit ring coloured to match the rail line.
+   */
+  function makeUserArrowIcon(bearing, color) {
+    color = color || '#4e9af1';
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">' +
+        /* Dashed orbit ring */
+        '<circle cx="15" cy="15" r="13.5" fill="' + color + '" fill-opacity="0.15"' +
+          ' stroke="' + color + '" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+        /* Arrow chevron rotated to bearing */
+        '<g transform="rotate(' + bearing + ' 15 15)">' +
+          '<polygon points="15,4 21,24 15,19 9,24"' +
+            ' fill="#fff" stroke="' + color + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '</g>' +
+      '</svg>';
+    return L.divIcon({ html: svg, className: '', iconSize: [30,30], iconAnchor: [15,15] });
+  }
+
+  function onLocateSuccess(pos) {
+    var lat = pos.coords.latitude;
+    var lon = pos.coords.longitude;
+    var acc = pos.coords.accuracy;
+    var now = Date.now();
+
+    /* ── 1. Derive speed (m/s) ── */
+    var speedMs = pos.coords.speed;
+    if ((speedMs === null || speedMs === undefined) && locateLastPos) {
+      var dlat = (lat - locateLastPos.lat) * 111000;
+      var dlon = (lon - locateLastPos.lon) * 111000 * Math.cos(lat * Math.PI / 180);
+      var dt   = (now - locateLastPos.time) / 1000;
+      speedMs  = dt > 2 ? Math.sqrt(dlat*dlat + dlon*dlon) / dt : 0;
+    }
+    speedMs = speedMs || 0;
+    locateLastPos = { lat: lat, lon: lon, time: now };
+
+    var rawBearing = pos.coords.heading || 0;
+
+    /* ── 2. Find nearest live rail train to this GPS fix ── */
+    /*
+     * Using actual train positions (not static polylines) solves the centre-city
+     * instability: many SEPTA lines share physical track through the tunnel, so
+     * polyline proximity oscillates between lines on every GPS fix.  A specific
+     * moving train has a unique position — matching against it is unambiguous.
+     */
+    var nearAny = _nearestRailTrain(lat, lon, CAND_DIST_M);
+
+    /* ── 3. Vehicle-detection state machine ── */
+    if (locateSnapState === 'idle') {
+      /* Enter candidate only when near a real moving train AND at vehicle speed */
+      if (nearAny && speedMs >= VEH_SPEED_MS) {
+        locateSnapState = 'candidate';
+        locateCandSince = now;
+        locateCandTrain = nearAny.train;
+      }
+
+    } else if (locateSnapState === 'candidate') {
+      /* Stay focused on the same LINE as our candidate train (slightly larger
+         radius to tolerate GPS drift while gathering evidence) */
+      var nearCand = _nearestRailTrainOnLine(lat, lon, locateCandTrain.line, CAND_DIST_M * 1.5);
+      if (!nearCand || speedMs < VEH_SPEED_MS * 0.75) {
+        /* Lost proximity or speed dropped — start over */
+        locateSnapState = 'idle';
+        locateCandSince = null;
+        locateCandTrain = null;
+      } else if ((now - locateCandSince) >= CAND_QUALIFY_MS) {
+        /* Sustained evidence — commit to this train */
+        locateSnapState   = 'locked';
+        locateSnapLine    = locateCandTrain.line;
+        locateSnapTrainId = nearCand.train.vehicle_id;
+        locateCandTrain   = null;
+        locateUnqualSince = null;
+      }
+
+    } else if (locateSnapState === 'locked') {
+      /* Look for any train on the locked line within generous radius.
+         Generous because train positions update every 30 s and trains move. */
+      var nearLocked = _nearestRailTrainOnLine(lat, lon, locateSnapLine, LOCK_DIST_M);
+      if (nearLocked) {
+        /* Update to whichever train on this line is now closest */
+        locateSnapTrainId = nearLocked.train.vehicle_id;
+        locateSnapLine    = nearLocked.train.line;
+        locateUnqualSince = null;
+      } else {
+        /* Lost the line — start release timer (survive tunnel GPS outages) */
+        if (!locateUnqualSince) locateUnqualSince = now;
+        if ((now - locateUnqualSince) >= LOCK_RELEASE_MS) {
+          locateSnapState   = 'idle';
+          locateSnapLine    = null;
+          locateSnapTrainId = null;
+          locateCandTrain   = null;
+          locateUnqualSince = null;
+        }
+      }
+    }
+
+    /* ── 5. Determine display position and icon ── */
+    var locked  = locateSnapState === 'locked';
+    var snapped = locked ? snapToNamedRoute(lat, lon, rawBearing, locateSnapLine) : null;
+
+    var dispLat, dispLon, dispBear, icon, tipText;
+
+    if (locked && snapped) {
+      /* On vehicle — snap to rail polyline, show directional arrow in line colour */
+      dispLat  = snapped.lat;
+      dispLon  = snapped.lon;
+      dispBear = snapped.bearing;
+      icon     = makeUserArrowIcon(dispBear, LINE_COLORS[locateSnapLine] || '#0097d6');
+      /* Look up matched train to show its number */
+      var matchedTrain = null;
+      if (locateSnapTrainId) {
+        for (var _i = 0; _i < _liveTrains.length; _i++) {
+          if (_liveTrains[_i].vehicle_id === locateSnapTrainId) {
+            matchedTrain = _liveTrains[_i]; break;
+          }
+        }
+      }
+      var trainLabel = (matchedTrain && matchedTrain.trainno)
+        ? ' \u00b7 Train ' + matchedTrain.trainno : '';
+      tipText = 'You \u00b7 ' + locateSnapLine + trainLabel;
+
+    } else if (locateSnapState === 'candidate') {
+      /* Gathering evidence — snap dot to candidate line, show countdown */
+      var candSnap = locateCandTrain
+        ? snapToNamedRoute(lat, lon, rawBearing, locateCandTrain.line) : null;
+      dispLat  = candSnap ? candSnap.lat : lat;
+      dispLon  = candSnap ? candSnap.lon : lon;
+      dispBear = rawBearing;
+      var elapsed = Math.min(Math.round((now - locateCandSince) / 1000),
+                             Math.round(CAND_QUALIFY_MS / 1000));
+      var total   = Math.round(CAND_QUALIFY_MS / 1000);
+      icon     = makeUserDotIcon();
+      tipText  = 'Detecting vehicle\u2026 ' + elapsed + '\u202f/\u202f' + total + '\u202fs';
+
+    } else {
+      /* Idle — plain dot at raw GPS position */
+      dispLat  = lat;
+      dispLon  = lon;
+      dispBear = rawBearing;
+      icon     = makeUserDotIcon();
+      tipText  = 'You are here';
+    }
+
+    /* ── 6. Update map marker and accuracy circle ── */
+    document.getElementById('btn-locate').classList.remove('error');
+    document.getElementById('btn-locate').classList.add('active');
+
+    if (locateMarker) {
+      locateMarker.setLatLng([dispLat, dispLon]).setIcon(icon);
+      locateMarker.setTooltipContent(tipText);
+      if (locateCircle) locateCircle.setLatLng([lat, lon]).setRadius(locked ? 0 : acc);
+    } else {
+      locateCircle = L.circle([lat, lon], {
+        radius: locked ? 0 : acc,
+        color: '#0097d6', fillColor: '#0097d6', fillOpacity: 0.08, weight: 1, opacity: 0.4
+      }).addTo(map);
+      locateMarker = L.marker([dispLat, dispLon], { icon: icon, zIndexOffset: -1000 })
+        .bindTooltip(tipText, { direction: 'top', offset: [0,-14], opacity: 0.95 })
+        .on('click', function(e) {
+          if (locateSnapState === 'locked' && locateSnapTrainId && markers[locateSnapTrainId]) {
+            markers[locateSnapTrainId].openPopup();
+            return;
+          }
+          _tryPick(this._latlng, e.originalEvent);
+        })
+        .addTo(map);
+      map.setView([dispLat, dispLon], Math.max(map.getZoom(), 13));
+    }
+  }
+
+  function _setBtnState(state) {
+    /* state: 'off' | 'active' | 'searching' | 'error' */
+    var btn = document.getElementById('btn-locate');
+    btn.classList.remove('active', 'searching', 'error');
+    if (state !== 'off') btn.classList.add(state);
+  }
+
+  /* Modal shown when permission is permanently denied.
+     Explains exactly how to fix it in device Settings. */
+  function showLocatePermDenied() {
+    var old = document.getElementById('locate-modal');
+    if (old) { old.remove(); return; }
+    var m = document.createElement('div');
+    m.id = 'locate-modal';
+    m.style.cssText =
+      'position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:10000;' +
+      'display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;';
+    m.innerHTML =
+      '<div style="background:#1a2535;border:1px solid #0097d6;border-radius:14px;' +
+      'padding:26px 22px;max-width:340px;width:100%;color:#d0d8e4;text-align:center;">' +
+      '<div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:10px;">Location Access Blocked</div>' +
+      '<div style="font-size:13px;line-height:1.7;margin-bottom:20px;">' +
+      'Your browser has blocked location for this site. To allow it, open device settings:<br><br>' +
+      '<span style="color:#93c5fd;font-weight:600;">iOS</span><br>' +
+      'Settings &rsaquo; Privacy &amp; Security &rsaquo; Location Services &rsaquo; Safari &rsaquo; While Using App<br><br>' +
+      '<span style="color:#93c5fd;font-weight:600;">Android</span><br>' +
+      'Settings &rsaquo; Apps &rsaquo; Chrome &rsaquo; Permissions &rsaquo; Location &rsaquo; Allow' +
+      '</div>' +
+      '<button onclick="document.getElementById(\'locate-modal\').remove()" ' +
+      'style="background:#0097d6;color:#fff;border:none;border-radius:8px;' +
+      'padding:11px 0;font-size:14px;font-weight:600;cursor:pointer;width:100%;">Got it</button>' +
+      '</div>';
+    m.addEventListener('click', function(e) { if (e.target === m) m.remove(); });
+    document.body.appendChild(m);
+  }
+
+  function onLocateError(err) {
+    if (err.code === 1) {
+      /* Permission denied — watchPosition will never recover.
+         Stop, show red button, and let the user tap for Settings help. */
+      _setBtnState('error');
+      document.getElementById('btn-locate').title = 'Location blocked \u2014 tap for help';
+      stopLocate();
+    } else {
+      /* Transient (unavailable=2, timeout=3): keep watching, show amber. */
+      _setBtnState('searching');
+      document.getElementById('btn-locate').title =
+        err.code === 2 ? 'Acquiring GPS\u2026 tap to cancel'
+                       : 'GPS weak \u2014 retrying\u2026 tap to cancel';
+    }
+  }
+
+  function stopLocate() {
+    if (locateWatchId !== null) {
+      navigator.geolocation.clearWatch(locateWatchId);
+      locateWatchId = null;
+    }
+    if (locateMarker) { map.removeLayer(locateMarker); locateMarker = null; }
+    if (locateCircle) { map.removeLayer(locateCircle); locateCircle = null; }
+    locateTracking    = false;
+    locateLastPos     = null;
+    locateSnapState   = 'idle';
+    locateSnapLine    = null;
+    locateSnapTrainId = null;
+    locateCandTrain   = null;
+    locateCandSince   = null;
+    locateUnqualSince = null;
+  }
+
+  /* Actually start the watchPosition call — permission is known to be
+     'granted' or 'prompt' (dialog will appear) at this point. */
+  function _doWatchPosition() {
+    locateTracking = true;
+    _setBtnState('searching');
+    document.getElementById('btn-locate').title = 'Acquiring GPS\u2026 tap to cancel';
+    locateWatchId = navigator.geolocation.watchPosition(
+      onLocateSuccess,
+      onLocateError,
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }
+    );
+  }
+
+  /* Start location tracking.
+     isAutoStart=true  → called from page boot (no dialog on denied).
+     isAutoStart=false → called from button tap (show modal on denied). */
+  function startLocate(isAutoStart) {
+    if (locateTracking || !navigator.geolocation) return;
+
+    if (navigator.permissions) {
+      navigator.permissions.query({ name: 'geolocation' }).then(function(perm) {
+        if (perm.state === 'denied') {
+          /* Browser will never prompt again — tell the user how to fix it */
+          _setBtnState('error');
+          document.getElementById('btn-locate').title = 'Location blocked \u2014 tap for help';
+          if (!isAutoStart) {
+            /* Explicit tap: show the full settings guide */
+            showLocatePermDenied();
+          }
+          /* Watch for the user re-enabling in Settings and auto-resume */
+          perm.onchange = function() {
+            if (perm.state !== 'denied') {
+              perm.onchange = null;
+              _setBtnState('off');
+              startLocate(false);
+            }
+          };
+        } else {
+          /* 'granted' (silent) or 'prompt' (native dialog will appear) */
+          _doWatchPosition();
+        }
+      }).catch(function() {
+        /* Permissions API unavailable — attempt directly */
+        _doWatchPosition();
+      });
+    } else {
+      /* No Permissions API (older browsers) — attempt directly */
+      _doWatchPosition();
+    }
+  }
+
+  window.toggleLocate = function() {
+    var btn = document.getElementById('btn-locate');
+    if (locateTracking) {
+      stopLocate();
+      _setBtnState('off');
+      btn.title = 'My Location';
+    } else {
+      if (!navigator.geolocation) {
+        _setBtnState('error');
+        btn.title = 'Geolocation not supported by this browser';
+        return;
+      }
+      /* If button is red and user taps, startLocate(false) will either:
+         - show the native permission dialog (state='prompt'), or
+         - show the Settings guide modal (state='denied') */
+      startLocate(false);
+    }
+  };
+
+  /* ── Smooth marker animation — requestAnimationFrame loop ────────────────
+   * Driven by the browser's native display refresh (60 / 120 Hz).
+   * The loop starts when a new data update sets animation targets and stops
+   * automatically once all glides finish — zero CPU between updates.
+   * ──────────────────────────────────────────────────────────────────────── */
+  function _tickTrainAnims() {
+    var now = Date.now();
+    var anyActive = false;
+    var vids = Object.keys(_animFromPos);
+    for (var i = 0; i < vids.length; i++) {
+      var vid = vids[i];
+      var m   = markers[vid];
+      var tgt = _animTarget[vid];
+      /* Defensive: clean up if marker or target disappeared since last frame */
+      if (!m || !tgt) { delete _animFromPos[vid]; continue; }
+      var frm = _animFromPos[vid];
+
+      var elapsed = now - tgt.updatedAt;
+      /* Snap to final position once glide is done */
+      if (elapsed >= ANIM_TRANS_MS || elapsed < 0) {
+        m.setLatLng([tgt.lat, tgt.lon]);
+        delete _animFromPos[vid];
+        continue;
+      }
+
+      anyActive = true;
+      /* Smoothstep: 6t⁵−15t⁴+10t³  — zero velocity at both ends, no jerk */
+      var t = elapsed / ANIM_TRANS_MS;
+      t = t * t * t * (t * (t * 6 - 15) + 10);
+      m.setLatLng([frm.lat + (tgt.lat - frm.lat) * t,
+                   frm.lon + (tgt.lon - frm.lon) * t]);
+    }
+
+    _rafId = anyActive ? requestAnimationFrame(_tickTrainAnims) : null;
+  }
+
+  /* Called whenever a new animation target is registered */
+  function _startTrainAnim() {
+    if (!_rafId) _rafId = requestAnimationFrame(_tickTrainAnims);
+  }
+
+  /* ── Boot ── */
+  loadRoutes().then(function() {
+    fetchTrains();
+    setInterval(fetchTrains, 30000);
+    /* Animation loop is self-managed via requestAnimationFrame — no interval needed */
+    startLocate(true);
+  }).catch(function() {
+    fetchTrains();
+    setInterval(fetchTrains, 30000);
+    startLocate(true);
+  });
+  loadStations();
+
+  /* ── Offline / online notice ── */
+  (function() {
+    var el = document.getElementById('net-notice');
+    var hideTimer = null;
+
+    function show(type, msg) {
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      el.textContent = msg;
+      el.className = type + ' show';
+    }
+    function hide() {
+      el.classList.remove('show');
+    }
+
+    window.addEventListener('offline', function() {
+      show('offline', '⚠ No internet connection');
+    });
+
+    window.addEventListener('online', function() {
+      show('online', '✓ Connection restored');
+      hideTimer = setTimeout(hide, 3000);
+    });
+
+    /* Catch already-offline on page load */
+    if (!navigator.onLine) {
+      show('offline', '⚠ No internet connection');
+    }
+  }());
+
+}());
+</script>
+</body>
+</html>

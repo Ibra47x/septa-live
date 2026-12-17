@@ -1,0 +1,179 @@
+{
+  "__inputs": [],
+  "__requires": [
+    { "type": "grafana",    "id": "grafana",    "name": "Grafana",    "version": "10.0.0" },
+    { "type": "datasource", "id": "prometheus", "name": "Prometheus", "version": "1.0.0" },
+    { "type": "panel",      "id": "geomap",     "name": "Geomap",     "version": "" }
+  ],
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": true,
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "septa-prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color":    { "mode": "thresholds" },
+          "custom":   { "hideFrom": { "legend": false, "tooltip": false, "viz": false } },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Route" },
+            "properties": [
+              { "id": "color", "value": { "mode": "thresholds" } },
+              {
+                "id": "mappings",
+                "value": [
+                  { "type": "value", "options": { "Airport":             { "color": "#0EA5E9", "index": 0  } } },
+                  { "type": "value", "options": { "Chestnut Hill East":  { "color": "#A855F7", "index": 1  } } },
+                  { "type": "value", "options": { "Chestnut Hill West":  { "color": "#22C55E", "index": 2  } } },
+                  { "type": "value", "options": { "Cynwyd":              { "color": "#F97316", "index": 3  } } },
+                  { "type": "value", "options": { "Fox Chase":           { "color": "#EAB308", "index": 4  } } },
+                  { "type": "value", "options": { "Lansdale/Doylestown": { "color": "#EC4899", "index": 5  } } },
+                  { "type": "value", "options": { "Manayunk/Norristown": { "color": "#14B8A6", "index": 6  } } },
+                  { "type": "value", "options": { "Media/Wawa":          { "color": "#D946EF", "index": 7  } } },
+                  { "type": "value", "options": { "Paoli/Thorndale":     { "color": "#DC2626", "index": 8  } } },
+                  { "type": "value", "options": { "Trenton":             { "color": "#6366F1", "index": 9  } } },
+                  { "type": "value", "options": { "Warminster":          { "color": "#84CC16", "index": 10 } } },
+                  { "type": "value", "options": { "West Trenton":        { "color": "#D4145A", "index": 11 } } },
+                  { "type": "value", "options": { "Wilmington/Newark":   { "color": "#3B82F6", "index": 12 } } }
+                ]
+              }
+            ]
+          },
+          { "matcher": { "id": "byName", "options": "Time"       }, "properties": [{ "id": "custom.hideFrom", "value": { "legend": true, "tooltip": true, "viz": false } }] },
+          { "matcher": { "id": "byName", "options": "lat"        }, "properties": [{ "id": "custom.hideFrom", "value": { "legend": true, "tooltip": true, "viz": false } }] },
+          { "matcher": { "id": "byName", "options": "lon"        }, "properties": [{ "id": "custom.hideFrom", "value": { "legend": true, "tooltip": true, "viz": false } }] },
+          { "matcher": { "id": "byName", "options": "Value"      }, "properties": [{ "id": "custom.hideFrom", "value": { "legend": true, "tooltip": true, "viz": false } }] },
+          { "matcher": { "id": "byName", "options": "vehicle_id" }, "properties": [{ "id": "custom.hideFrom", "value": { "legend": true, "tooltip": true, "viz": false } }] },
+          { "matcher": { "id": "byName", "options": "label"      }, "properties": [{ "id": "custom.hideFrom", "value": { "legend": true, "tooltip": true, "viz": false } }] },
+          { "matcher": { "id": "byName", "options": "instance"   }, "properties": [{ "id": "custom.hideFrom", "value": { "legend": true, "tooltip": true, "viz": false } }] },
+          { "matcher": { "id": "byName", "options": "job"        }, "properties": [{ "id": "custom.hideFrom", "value": { "legend": true, "tooltip": true, "viz": false } }] },
+          { "matcher": { "id": "byName", "options": "service"    }, "properties": [{ "id": "custom.hideFrom", "value": { "legend": true, "tooltip": true, "viz": false } }] },
+          { "matcher": { "id": "byName", "options": "source"     }, "properties": [{ "id": "custom.hideFrom", "value": { "legend": true, "tooltip": true, "viz": false } }] },
+          { "matcher": { "id": "byName", "options": "__name__"   }, "properties": [{ "id": "custom.hideFrom", "value": { "legend": true, "tooltip": true, "viz": false } }] }
+        ]
+      },
+      "gridPos": { "h": 24, "w": 24, "x": 0, "y": 0 },
+      "id": 1,
+      "options": {
+        "basemap": {
+          "config": { "theme": "dark" },
+          "name": "Layer 0",
+          "type": "carto"
+        },
+        "controls": {
+          "mouseWheelZoom": true,
+          "showAttribution": true,
+          "showDebug": false,
+          "showMeasure": false,
+          "showScale": true,
+          "showZoom": true
+        },
+        "layers": [
+          {
+            "config": {
+              "rules": [],
+              "showLegend": true,
+              "size": { "fixed": 16, "max": 16, "min": 16 },
+              "style": {
+                "color": { "field": "Route", "mode": "field" },
+                "opacity": 0.9,
+                "rotation": { "fixed": 0, "max": 360, "min": -360, "mode": "fixed" },
+                "size": { "fixed": 16, "max": 16, "min": 16, "mode": "fixed" },
+                "symbol": { "fixed": "img/icons/marker/circle.svg", "mode": "fixed" },
+                "symbolAlign": { "h": "center", "v": "center" },
+                "text": { "fixed": "", "field": "trainno", "mode": "field" },
+                "textConfig": {
+                  "fontSize": 9,
+                  "offsetX": 0,
+                  "offsetY": 0,
+                  "textAlign": "center",
+                  "textBaseline": "middle"
+                }
+              },
+              "tooltip": true
+            },
+            "location": { "latitude": "lat", "longitude": "lon", "mode": "coords" },
+            "name": "SEPTA Trains",
+            "tooltip": true,
+            "type": "markers"
+          }
+        ],
+        "tooltip": { "mode": "details" },
+        "view": { "allLayers": true, "id": "coords", "lat": 40.0, "lon": -75.15, "zoom": 11 }
+      },
+      "pluginVersion": "10.0.0",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "septa-prometheus" },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "septa_train_geo",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "SEPTA Regional Rail — Live Positions",
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": { "mode": "columns", "keepLabels": [] }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              { "targetField": "lat", "destinationType": "number" },
+              { "targetField": "lon", "destinationType": "number" }
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "line":      "Route",
+              "dest":      "Destination",
+              "nextstop":  "Next Stop",
+              "status":    "Status",
+              "direction": "Direction"
+            },
+            "indexByName": {
+              "trainno":     0,
+              "Route":       1,
+              "Direction":   2,
+              "Destination": 3,
+              "Next Stop":   4,
+              "Status":      5,
+              "lat":         6,
+              "lon":         7
+            }
+          }
+        }
+      ],
+      "type": "geomap"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["septa", "transit", "live"],
+  "templating": { "list": [] },
+  "time": { "from": "now-5m", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "SEPTA Regional Rail Live Map",
+  "uid": "septa-rail-live-map",
+  "version": 9,
+  "weekStart": ""
+}
